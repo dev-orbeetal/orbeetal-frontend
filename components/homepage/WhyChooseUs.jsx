@@ -1,72 +1,102 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Loader2 } from "lucide-react";
-import BrandLogo from "@/components/brand/BrandLogo";
+import { useReducedMotion } from "framer-motion";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { useGetPublishedHomepageQuery } from "@/redux/features/cms/homepageApi";
 import SectionShell from "@/components/layouts/SectionShell";
 
-// Five reasons fill the mosaic. A sixth or more wraps in an even grid.
-const SLOTS = [
-  { area: "h1", shape: "wide" },
-  { area: "v1", shape: "tall" },
-  { area: "h2", shape: "wide" },
-  { area: "v2", shape: "tall" },
-  { area: "h3", shape: "wide" },
-];
+const SCENE_ORDER = ["hub", "team", "process", "support", "growth"];
+const HOLD_MS = 4200;
 
-function ReasonMark({ item }) {
+function sceneFor(title, index) {
+  const text = String(title || "").toLowerCase();
+  if (/team|expert|people|dedicated/.test(text)) return "team";
+  if (/support|24|care|reliab/.test(text)) return "support";
+  if (/growth|market|strategy/.test(text)) return "growth";
+  if (/end|process|service|lifecycle/.test(text)) return "process";
+  if (/innovat|solution|future|tech/.test(text)) return "hub";
+  return SCENE_ORDER[index % SCENE_ORDER.length];
+}
+
+function Scene({ kind }) {
+  if (kind === "team") {
+    return (
+      <div className="why-scene why-scene--team" aria-hidden>
+        <span />
+        <span />
+        <span />
+      </div>
+    );
+  }
+  if (kind === "process") {
+    return (
+      <ol className="why-scene why-scene--process" aria-hidden>
+        {["Discover", "Plan", "Build", "Launch"].map((step) => (
+          <li key={step}>{step}</li>
+        ))}
+      </ol>
+    );
+  }
+  if (kind === "support") {
+    return (
+      <div className="why-scene why-scene--support" aria-hidden>
+        <p>We are here.</p>
+        <p>Day and night.</p>
+      </div>
+    );
+  }
+  if (kind === "growth") {
+    return (
+      <div className="why-scene why-scene--growth" aria-hidden>
+        {Array.from({ length: 7 }, (_, index) => (
+          <span key={index} style={{ "--bar": index }} />
+        ))}
+      </div>
+    );
+  }
+  return (
+    <div className="why-scene why-scene--hub" aria-hidden>
+      <span className="why-hub-core" />
+      <span className="why-hub-node why-hub-node--a" />
+      <span className="why-hub-node why-hub-node--b" />
+      <span className="why-hub-node why-hub-node--c" />
+      <span className="why-hub-node why-hub-node--d" />
+    </div>
+  );
+}
+
+function ReasonCard({ item, index, active, onSelect }) {
   const icon = item.icon || "";
   return (
-    <span className="why-mark">
-      {icon ? (
-        <Image
-          src={icon}
-          alt=""
-          width={72}
-          height={72}
-          unoptimized={icon.split("?")[0].toLowerCase().endsWith(".svg")}
-          className="why-mark-img"
-        />
-      ) : (
-        <span className="why-mark-fallback" aria-hidden>
-          {(item.title || "?").slice(0, 1)}
+    <li>
+      <button
+        type="button"
+        className={`why-panel${active ? " is-active" : ""}`}
+        aria-pressed={active}
+        onClick={() => onSelect(index)}
+        onFocus={() => onSelect(index)}
+      >
+        <span className="why-scene-frame">
+          <Scene kind={sceneFor(item.title, index)} />
+          {icon ? (
+            <Image
+              src={icon}
+              alt=""
+              width={36}
+              height={36}
+              unoptimized={icon.split("?")[0].toLowerCase().endsWith(".svg")}
+              className="why-panel-icon"
+            />
+          ) : null}
         </span>
-      )}
-    </span>
-  );
-}
-
-function ReasonCard({ item, slot }) {
-  return (
-    <li className={`why-slot why-slot--${slot.area}`}>
-      <article className={`why-card why-card--${slot.shape}`}>
-        <ReasonMark item={item} />
-        <div className="why-copy">
-          <h3 className="why-name">{item.title}</h3>
-          <span className="why-rule" aria-hidden />
-          {item.description ? <p className="why-detail">{item.description}</p> : null}
-        </div>
-      </article>
-    </li>
-  );
-}
-
-function MarkTile() {
-  return (
-    <li className="why-slot why-slot--logo" aria-hidden>
-      <div className="why-logo">
-        <span className="why-logo-frame">
-          <BrandLogo size={34} className="why-logo-img" alt="" />
+        <span className="why-panel-copy">
+          <span className="why-name">{item.title}</span>
+          {item.description ? <span className="why-detail">{item.description}</span> : null}
         </span>
-        <span className="why-logo-title">
-          Why
-          <br />
-          Orbeetal
-        </span>
-        <span className="why-logo-foot">Strategy · Engineering · Growth</span>
-      </div>
+      </button>
     </li>
   );
 }
@@ -75,9 +105,17 @@ export default function WhyChooseUs({ surface = "bg-sage" }) {
   const { data, isLoading, isError, refetch } = useGetPublishedHomepageQuery();
   const why = data?.why;
   const items = why?.items || [];
-  const mosaic = items.length >= SLOTS.length;
-  const featured = mosaic ? items.slice(0, SLOTS.length) : items;
-  const extra = mosaic ? items.slice(SLOTS.length) : [];
+  const reduce = useReducedMotion();
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (reduce || paused || items.length < 2) return undefined;
+    const timer = window.setInterval(() => {
+      setActive((current) => (current + 1) % items.length);
+    }, HOLD_MS);
+    return () => window.clearInterval(timer);
+  }, [reduce, paused, items.length]);
 
   return (
     <section className={`section ${surface}`}>
@@ -117,26 +155,21 @@ export default function WhyChooseUs({ surface = "bg-sage" }) {
           </p>
         )}
 
-        {featured.length > 0 && (
-          <ul className={`why-grid section-stack ${mosaic ? "why-grid--mosaic" : "why-grid--simple"}`}>
-            {featured.map((item, index) => (
+        {items.length > 0 && (
+          <ul
+            className="why-board section-stack"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onFocus={() => setPaused(true)}
+            onBlur={() => setPaused(false)}
+          >
+            {items.map((item, index) => (
               <ReasonCard
                 key={item.title || index}
                 item={item}
-                slot={mosaic ? SLOTS[index] : { area: "auto", shape: "wide" }}
-              />
-            ))}
-            {mosaic && <MarkTile />}
-          </ul>
-        )}
-
-        {extra.length > 0 && (
-          <ul className="why-grid why-grid--simple mt-4">
-            {extra.map((item, index) => (
-              <ReasonCard
-                key={item.title || index}
-                item={item}
-                slot={{ area: "auto", shape: "wide" }}
+                index={index}
+                active={index === active}
+                onSelect={setActive}
               />
             ))}
           </ul>
