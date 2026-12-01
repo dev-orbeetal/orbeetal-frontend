@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { Loader2 } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -9,6 +8,13 @@ import { useGetPublishedHomepageQuery } from "@/redux/features/cms/homepageApi";
 import SectionShell from "@/components/layouts/SectionShell";
 
 const SCENE_ORDER = ["hub", "team", "process", "support", "growth"];
+const SCENE_ART = {
+  hub: "/images/why/innovation.svg",
+  team: "/images/why/team.svg",
+  process: "/images/why/service.svg",
+  support: "/images/why/support.svg",
+  growth: "/images/why/growth.svg",
+};
 const HOLD_MS = 4200;
 
 function sceneFor(title, index) {
@@ -22,54 +28,17 @@ function sceneFor(title, index) {
 }
 
 function Scene({ kind }) {
-  if (kind === "team") {
-    return (
-      <div className="why-scene why-scene--team" aria-hidden>
-        <span />
-        <span />
-        <span />
-      </div>
-    );
-  }
-  if (kind === "process") {
-    return (
-      <ol className="why-scene why-scene--process" aria-hidden>
-        {["Discover", "Plan", "Build", "Launch"].map((step) => (
-          <li key={step}>{step}</li>
-        ))}
-      </ol>
-    );
-  }
-  if (kind === "support") {
-    return (
-      <div className="why-scene why-scene--support" aria-hidden>
-        <p>We are here.</p>
-        <p>Day and night.</p>
-      </div>
-    );
-  }
-  if (kind === "growth") {
-    return (
-      <div className="why-scene why-scene--growth" aria-hidden>
-        {Array.from({ length: 7 }, (_, index) => (
-          <span key={index} style={{ "--bar": index }} />
-        ))}
-      </div>
-    );
-  }
   return (
-    <div className="why-scene why-scene--hub" aria-hidden>
-      <span className="why-hub-core" />
-      <span className="why-hub-node why-hub-node--a" />
-      <span className="why-hub-node why-hub-node--b" />
-      <span className="why-hub-node why-hub-node--c" />
-      <span className="why-hub-node why-hub-node--d" />
-    </div>
+    <img
+      className="why-scene-art"
+      src={SCENE_ART[kind] || SCENE_ART.hub}
+      alt=""
+      draggable={false}
+    />
   );
 }
 
 function ReasonCard({ item, index, active, onSelect }) {
-  const icon = item.icon || "";
   return (
     <li>
       <button
@@ -81,16 +50,6 @@ function ReasonCard({ item, index, active, onSelect }) {
       >
         <span className="why-scene-frame">
           <Scene kind={sceneFor(item.title, index)} />
-          {icon ? (
-            <Image
-              src={icon}
-              alt=""
-              width={36}
-              height={36}
-              unoptimized={icon.split("?")[0].toLowerCase().endsWith(".svg")}
-              className="why-panel-icon"
-            />
-          ) : null}
         </span>
         <span className="why-panel-copy">
           <span className="why-name">{item.title}</span>

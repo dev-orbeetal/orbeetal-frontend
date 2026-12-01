@@ -14,6 +14,9 @@
 @media (max-width: 1023.98px) {
   .expertise-layout > .expertise-panels { display: contents; }
   .expertise-heading { order: -1; }
+  .expertise-lead { display: flex; flex-direction: column; }
+  .expertise-panel--service { order: 1; margin-top: 0; }
+  .orbit-block { order: 2; width: 100%; }
 }
 .expertise-panels {
   display: grid;
@@ -252,7 +255,7 @@
 .orbit-label.is-active { color: #a3e635; }
 .orbit-meta {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   gap: 1rem;
   width: min(100%, 26rem);
   margin: 0.35rem auto 0;
@@ -282,8 +285,13 @@
 }
 @media (max-width: 720px) {
   .orbit-label { display: none; }
-  .orbit-stage { width: min(100%, 19rem); }
-  .orbit-meta { width: min(100%, 19rem); }
+  .orbit-stage {
+    width: min(100%, 19rem);
+    margin-bottom: calc(0.35rem - min(100%, 19rem) / 2);
+    transform: scale(0.5);
+    transform-origin: center top;
+  }
+  .orbit-meta { width: min(100%, 9.5rem); }
 }
 @media (prefers-reduced-motion: reduce) {
   .orbit-path, .orbit-node.is-active { animation: none; }

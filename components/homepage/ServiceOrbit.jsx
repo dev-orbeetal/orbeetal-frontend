@@ -214,10 +214,12 @@ export default function ServiceOrbit({
   const index = services.length ? Math.min(selected, services.length - 1) : 0;
   const service = services[index];
   const count = services.length;
+  const features = (service?.features || []).slice(0, 4);
 
   return (
     <div className="expertise-layout">
       <div className="expertise-lead">
+        <div className="orbit-block">
         <div className="orbit-stage">
           <svg className="orbit-paths" viewBox="0 0 100 100" aria-hidden>
             <circle className="orbit-path" cx="50" cy="50" r="34" />
@@ -270,26 +272,30 @@ export default function ServiceOrbit({
         </div>
 
         <div className="orbit-meta">
-          <span>Select a service to explore</span>
           <b>
             {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
           </b>
         </div>
+        </div>
 
         {service && (
           <article className="expertise-panel expertise-panel--service" aria-live="polite">
-            <p className="expertise-kicker">Service / {String(index + 1).padStart(2, "0")}</p>
-            <h3 className="expertise-name">{service.title}</h3>
-            <p className="expertise-tagline">{service.tagline}</p>
-            <p className="expertise-copy">{service.description}</p>
-            <ul className="expertise-caps">
-              {service.features.slice(0, 4).map((feature) => (
-                <li key={feature}>
-                  <Check size={16} aria-hidden />
-                  <span>{feature}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="expertise-service-body">
+              <p className="expertise-kicker">Service / {String(index + 1).padStart(2, "0")}</p>
+              <h3 className="expertise-name">{service.title}</h3>
+              <p className="expertise-tagline">{service.tagline}</p>
+              <p className="expertise-copy">{service.description}</p>
+            </div>
+            {features.length > 0 && (
+              <ul className="expertise-caps">
+                {features.map((feature) => (
+                  <li key={feature}>
+                    <Check size={16} aria-hidden />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </article>
         )}
       </div>
