@@ -1,0 +1,99 @@
+/* Cards */
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(165deg, color-mix(in srgb, var(--surface) 92%, transparent), color-mix(in srgb, var(--surface-soft) 70%, var(--surface)));
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) ease, border-color var(--dur-base) ease,
+    background-color var(--dur-base) ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md), var(--glow-accent);
+  border-color: color-mix(in srgb, var(--cyan) 45%, transparent);
+}
+
+.card-watermark-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.card-watermark {
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  right: -16%;
+  bottom: -26%;
+  display: block;
+  overflow: visible;
+  color: var(--cyan);
+  line-height: 0;
+  transform-origin: 78% 82%;
+}
+.card-watermark--cyan {
+  color: var(--cyan-ink);
+}
+.card-watermark--right {
+  top: 16%;
+  right: -20%;
+  bottom: auto;
+  transform-origin: 82% 48%;
+}
+.card-watermark--sm {
+  width: 5.25rem;
+  height: 5.25rem;
+  right: -14%;
+  bottom: -32%;
+}
+.card-watermark--md {
+  width: 9.25rem;
+  height: 9.25rem;
+}
+.card-watermark--lg {
+  width: 12rem;
+  height: 12rem;
+  right: -18%;
+  bottom: -30%;
+}
+.card-watermark--cover {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+}
+@media (min-width: 768px) {
+  .card-watermark--md {
+    width: 10rem;
+    height: 10rem;
+  }
+  .card-watermark--lg {
+    width: 13rem;
+    height: 13rem;
+  }
+}
+.card-watermark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.showcase-carousel-card:has(.btn) .card-watermark {
+  top: auto;
+  right: -18%;
+  bottom: 4.75rem;
+}
+.card:has(form) .card-watermark {
+  top: auto;
+  right: -20%;
+  bottom: 5.25rem;
+}
+.card.flex > .card-watermark--sm {
+  right: -8%;
+  bottom: -40%;
+  width: 4.75rem;
+  height: 4.75rem;
+}

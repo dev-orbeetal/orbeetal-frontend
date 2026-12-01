@@ -1,0 +1,65 @@
+/* Base element styles and the container utility. */
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+  h1,
+  h2,
+  h3 {
+    font-stretch: var(--stretch-heading);
+  }
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-code);
+  }
+  p,
+  li,
+  blockquote {
+    text-wrap: pretty;
+  }
+}
+
+::selection {
+  background: color-mix(in srgb, var(--cyan) 35%, transparent);
+  color: var(--ink-900);
+}
+
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--surface-muted) inset;
+  -webkit-text-fill-color: var(--ink-900);
+  caret-color: var(--ink-900);
+}
+
+@utility container {
+  padding-inline: 10px;
+  margin-inline: auto;
+
+  @variant sm {
+    padding-inline: 15px;
+  }
+
+  @variant lg {
+    padding-inline: 60px;
+  }
+
+  @variant xl {
+    padding-inline: 80px;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

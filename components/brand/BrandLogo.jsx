@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useSiteBrand } from "@/lib/useSiteBrand";
+import { useSiteBrand } from "@/hooks/useSiteBrand";
 
 export const LOGO_MARK = "/images/logo-mark.svg";
 

@@ -2,26 +2,34 @@
 
 import { useEffect, useState } from "react";
 import BrandLoader from "@/components/brand/BrandLoader";
+import { splashSeen } from "@/lib/motionTier";
 
-// First-visit splash. It is server-rendered so it covers the page from the first
-// paint, then fades out once the window has loaded. A CSS fallback hides it after
-// a few seconds even if this script never runs.
+// Brief brand moment on the first page of a session.
+//
+// It is server-rendered so it covers the page from the first paint, and leaves as
+// soon as the app is interactive. It never waits for images or the API, so a slow
+// asset can't hold the page hostage. Later loads in the same session skip it before
+// paint: the boot script in app/layout.js marks <html data-splash="seen"> and CSS
+// hides it. A CSS fallback also hides it if this script never runs.
+const MIN_VISIBLE_MS = 350;
+const FADE_MS = 650;
+
 export default function SiteSplash() {
   const [state, setState] = useState("shown");
 
   useEffect(() => {
+    if (splashSeen()) {
+      setState("gone");
+      return undefined;
+    }
     let fadeTimer;
-    const hide = () => {
+    const leaveTimer = window.setTimeout(() => {
       setState("leaving");
-      fadeTimer = window.setTimeout(() => setState("gone"), 650);
-    };
-    const cap = window.setTimeout(hide, 3500);
-    if (document.readyState === "complete") hide();
-    else window.addEventListener("load", hide, { once: true });
+      fadeTimer = window.setTimeout(() => setState("gone"), FADE_MS);
+    }, MIN_VISIBLE_MS);
     return () => {
-      window.clearTimeout(cap);
+      window.clearTimeout(leaveTimer);
       window.clearTimeout(fadeTimer);
-      window.removeEventListener("load", hide);
     };
   }, []);
 

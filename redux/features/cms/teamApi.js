@@ -1,4 +1,4 @@
-import { apiSlice } from "@/redux/api/apiSlice";
+import { apiSlice, PUBLIC_CONTENT_TTL } from "@/redux/api/apiSlice";
 
 const teamListTag = { type: "Team", id: "LIST" };
 
@@ -6,6 +6,7 @@ export const teamApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getPublishedTeam: builder.query({
       query: () => "api/team/",
+      keepUnusedDataFor: PUBLIC_CONTENT_TTL,
       providesTags: [teamListTag],
     }),
     getAdminTeam: builder.query({

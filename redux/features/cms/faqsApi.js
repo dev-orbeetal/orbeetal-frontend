@@ -1,4 +1,4 @@
-import { apiSlice } from "@/redux/api/apiSlice";
+import { apiSlice, PUBLIC_CONTENT_TTL } from "@/redux/api/apiSlice";
 
 const faqListTag = { type: "FAQ", id: "LIST" };
 
@@ -6,6 +6,7 @@ export const faqsApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getPublishedFaqs: builder.query({
       query: () => "api/faqs/",
+      keepUnusedDataFor: PUBLIC_CONTENT_TTL,
       providesTags: [faqListTag],
     }),
     getAdminFaqs: builder.query({

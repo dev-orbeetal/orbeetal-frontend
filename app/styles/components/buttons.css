@@ -1,0 +1,177 @@
+/* Buttons — 46px default, 40px small; hover lifts, press settles. */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  padding: 0.8rem 1.4rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-stretch: var(--stretch-ui);
+  line-height: 1;
+  letter-spacing: 0;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-base) ease,
+    background-color var(--dur-fast) ease, border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Primary CTA — turquoise fill, navy ink. */
+.btn-primary {
+  background: var(--brand-accent);
+  color: var(--on-cta);
+  box-shadow: var(--shadow-accent);
+}
+.btn-primary:hover {
+  background: var(--brand-accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--glow-accent), var(--shadow-accent);
+}
+.explore-launch {
+  position: relative;
+  overflow: hidden;
+}
+.explore-launch > * {
+  position: relative;
+  z-index: 1;
+}
+.explore-launch {
+  min-height: 3.25rem;
+  padding-inline: 1.35rem 1.15rem;
+  animation: explore-launch-glow 2.4s ease-in-out infinite;
+}
+.explore-launch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 48%, transparent 62%);
+  transform: translateX(-120%);
+  animation: explore-launch-sheen 2.4s ease-in-out infinite;
+}
+.explore-launch-count {
+  display: inline-flex;
+  min-width: 1.6rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--on-cta) 14%, transparent);
+  padding: 0.15rem 0.45rem;
+  font-size: 0.75rem;
+}
+.explore-launch-arrow {
+  animation: explore-launch-bob 2.4s ease-in-out infinite;
+}
+@keyframes explore-launch-glow {
+  0%, 100% { box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--cyan) 45%, transparent); }
+  50% { box-shadow: 0 0 28px color-mix(in srgb, var(--cyan) 55%, transparent); }
+}
+@keyframes explore-launch-sheen {
+  0%, 55% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+@keyframes explore-launch-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .explore-launch,
+  .explore-launch::after,
+  .explore-launch-arrow {
+    animation: none;
+  }
+}
+
+.btn-teal {
+  background: var(--brand-primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-brand);
+}
+.btn-teal:hover {
+  background: var(--brand-accent-light);
+  color: var(--on-cta);
+  transform: translateY(-2px);
+  box-shadow: var(--glow-accent);
+}
+
+.btn-ghost {
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  color: var(--ink-900);
+  border-color: var(--line-strong);
+  box-shadow: none;
+}
+.btn-ghost:hover {
+  border-color: var(--cyan-ink);
+  background: color-mix(in srgb, var(--cyan) 10%, var(--surface));
+  color: var(--cyan-ink);
+  transform: translateY(-2px);
+}
+
+.btn-sm {
+  min-height: 2.5rem;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.875rem;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  pointer-events: none;
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn .btn-icon {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.btn:hover .btn-icon {
+  transform: translateX(3px);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+  transition-duration: 0.08s;
+}
+
+/* Round icon controls (carousels, close, pagination).
+   Keep in @layer components so utilities like lg:hidden can override display. */
+@layer components {
+.icon-btn {
+  display: inline-flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-600);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-base) ease,
+    border-color var(--dur-fast) ease, color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease;
+}
+.icon-btn:hover {
+  border-color: color-mix(in srgb, var(--cyan) 55%, transparent);
+  color: var(--cyan-ink);
+  box-shadow: var(--glow-accent);
+  transform: translateY(-1px);
+}
+.icon-btn:active {
+  transform: scale(0.95);
+}
+.icon-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  transform: none;
+  box-shadow: none;
+}
+}

@@ -6,13 +6,15 @@ import { useGetPublishedDepartmentsQuery } from "@/redux/features/cms/department
 import SectionShell from "@/components/layouts/SectionShell";
 import DepartmentGrid from "@/components/about/DepartmentGrid";
 import { departmentTabId } from "@/components/about/Departments";
+import { useInView } from "@/hooks/useInView";
 
 export default function DepartmentPreview({ surface = "bg-sage" }) {
   const { data: departments = [], isLoading, isError, refetch } =
     useGetPublishedDepartmentsQuery();
+  const [observe, seen] = useInView({ threshold: 0.12, once: true });
 
   return (
-    <section className={`section ${surface}`}>
+    <section ref={observe} className={`section scroll-reveal${seen ? " is-live" : ""} ${surface}`}>
         <SectionShell>
           <SectionHeading
             eyebrow="Our Structure"

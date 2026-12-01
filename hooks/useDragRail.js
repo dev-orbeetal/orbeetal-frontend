@@ -267,7 +267,7 @@ export function useDragRail({ count = 0, reduceMotion = false, autoplay = false 
   }, [cancelGlide, count, settle]);
 
   // Autoplay: step one card at a time and rewind at the end. Pauses while the rail is
-  // hovered, focused, off-screen or the tab is hidden, and for a while after any
+  // hovered, focused, holds a tapped-open card, is off-screen or the tab is hidden, and for a while after any
   // manual interaction.
   useEffect(() => {
     const el = scrollerRef.current;
@@ -304,6 +304,8 @@ export function useDragRail({ count = 0, reduceMotion = false, autoplay = false 
     const timer = window.setInterval(() => {
       if (!visible || hovered || document.hidden) return;
       if (root.contains(document.activeElement)) return;
+      // A card opened by a tap stays put until it is closed.
+      if (root.querySelector(".feature-tile.is-open")) return;
       if (dragRef.current || glideRef.current) return;
       if (performance.now() - lastInteraction < RESUME_MS) return;
       const max = el.scrollWidth - el.clientWidth;

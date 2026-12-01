@@ -1,4 +1,4 @@
-import { apiSlice } from "@/redux/api/apiSlice";
+import { apiSlice, PUBLIC_CONTENT_TTL } from "@/redux/api/apiSlice";
 
 const homepageTag = { type: "Homepage", id: "CONTENT" };
 
@@ -6,6 +6,7 @@ export const homepageApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getPublishedHomepage: builder.query({
       query: () => "api/homepage/",
+      keepUnusedDataFor: PUBLIC_CONTENT_TTL,
       providesTags: [homepageTag],
     }),
     getAdminHomepage: builder.query({

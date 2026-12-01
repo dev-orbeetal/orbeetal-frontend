@@ -52,7 +52,7 @@ const SLOTS = [
   { area: "v4", shape: "tall" },
 ];
 
-function DeptCard({ dept, slot, href, onClick }) {
+function DeptCard({ dept, slot, href, onClick, step }) {
   const icon = dept.icon || "";
   const photo = dept.director?.photo || "";
   const image = icon || photo;
@@ -62,7 +62,7 @@ function DeptCard({ dept, slot, href, onClick }) {
   const linkProps = href ? { href } : { type: "button", onClick };
 
   return (
-    <li className={`board-slot board-slot--${slot.area}`}>
+    <li className={`board-slot board-slot--${slot.area}`} style={{ "--step": step }}>
       <Tag
         className={`board-card board-card--${slot.shape}`}
         aria-label={`${dept.name} department`}
@@ -101,7 +101,7 @@ function DeptCard({ dept, slot, href, onClick }) {
 
 function CenterTile() {
   return (
-    <li className="board-slot board-slot--logo" aria-hidden>
+    <li className="board-slot board-slot--logo" style={{ "--step": 3 }} aria-hidden>
       <div className="board-logo">
         <span className="board-logo-frame">
           <BrandLogo size={34} className="board-logo-img" alt="" />
@@ -133,6 +133,7 @@ export default function DepartmentGrid({
           <DeptCard
             key={dept.id}
             dept={dept}
+            step={index}
             slot={complete ? SLOTS[index] : { area: "auto", shape: "tall" }}
             href={hrefFor ? hrefFor(dept) : undefined}
             onClick={onSelect ? () => onSelect(dept) : undefined}

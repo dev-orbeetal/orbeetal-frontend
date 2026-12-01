@@ -1,0 +1,82 @@
+/* Admin panel — compact, quiet chrome for content management */
+.admin-app .btn {
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease,
+    opacity 0.15s ease;
+}
+.admin-app .btn:hover,
+.admin-app .btn-primary:hover,
+.admin-app .btn-teal:hover,
+.admin-app .btn-ghost:hover {
+  transform: none;
+}
+.admin-app .card {
+  border-radius: 1rem;
+  background: var(--surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.admin-app .card-hover:hover {
+  transform: none;
+  box-shadow: var(--shadow-sm);
+  border-color: color-mix(in srgb, var(--cyan) 40%, transparent);
+}
+.admin-app table {
+  font-size: 0.8125rem;
+}
+.admin-app table thead th {
+  padding: 0.5rem 0.75rem;
+}
+.admin-app table tbody td {
+  padding: 0.55rem 0.75rem;
+}
+.admin-app .btn-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--danger-deep);
+  background: var(--surface-muted);
+  padding: 0.35rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--danger-ink);
+}
+.admin-app .btn-danger:hover {
+  background: var(--danger-surface);
+}
+.admin-app .btn-danger:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.admin-app .table-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.admin-app .table-scroll img {
+  max-width: 100%;
+}
+.admin-app .admin-form-actions .btn {
+  min-height: 2.75rem;
+}
+@media (max-width: 639px) {
+  .admin-app .table-scroll thead th:last-child,
+  .admin-app .table-scroll tbody td:last-child {
+    position: sticky;
+    right: 0;
+    z-index: 1;
+    box-shadow: -8px 0 12px -10px rgba(4, 10, 20, 0.45);
+  }
+  .admin-app .table-scroll thead th:last-child {
+    background: var(--surface-muted);
+  }
+  .admin-app .table-scroll tbody td:last-child {
+    background: var(--surface);
+  }
+  .admin-app .admin-form-actions {
+    flex-direction: column;
+  }
+  .admin-app .admin-form-actions .btn,
+  .admin-app .admin-form-actions a {
+    width: 100%;
+    justify-content: center;
+  }
+}

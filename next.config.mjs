@@ -1,8 +1,18 @@
 import withPWAInit from "next-pwa";
 
+const SERVER = (process.env.SERVER || "http://localhost:8888").replace(/\/+$/, "");
+
+function serverOrigin() {
+  try {
+    return new URL(SERVER).origin;
+  } catch {
+    return "http://localhost:8888";
+  }
+}
+
 function mediaRemotePattern() {
   try {
-    const url = new URL(process.env.SERVER || "http://localhost:8888");
+    const url = new URL(SERVER);
     const pattern = {
       protocol: url.protocol.replace(":", ""),
       hostname: url.hostname,
@@ -20,13 +30,127 @@ function mediaRemotePattern() {
   }
 }
 
+const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const API = escapeRegExp(serverOrigin());
+
+const DAY = 60 * 60 * 24;
+
+// ---------------------------------------------------------------------------
+// HTTP caching for files in public/. Their names are not content-hashed, so they
+// are cached for a day and revalidated in the background for a week, never
+// "immutable". (/_next/static is hashed and Next already serves it immutable.)
+// ---------------------------------------------------------------------------
+const PUBLIC_ASSET_CACHE = `public, max-age=${DAY}, stale-while-revalidate=${DAY * 7}`;
+const NO_CACHE = "public, max-age=0, must-revalidate";
+
+async function headers() {
+  return [
+    ...["/images/:path*", "/tech/:path*", "/icons/:path*", "/logo.png", "/logo-small.jpeg"].map(
+      (source) => ({ source, headers: [{ key: "Cache-Control", value: PUBLIC_ASSET_CACHE }] })
+    ),
+    // The service worker and its runtime must always be checked, or a deploy could
+    // leave visitors on an old worker.
+    ...["/sw.js", "/workbox-:hash.js", "/manifest.json"].map((source) => ({
+      source,
+      headers: [{ key: "Cache-Control", value: NO_CACHE }],
+    })),
+  ];
+}
+
+// ---------------------------------------------------------------------------
+// Service worker runtime caching (first matching rule wins).
+//
+// Nothing is precached: the default precache pulled every file in public/
+// (~36 MB of mockups and photos) plus every JS chunk, admin included, onto each
+// visitor's phone after the first page load. Assets are cached as they are used.
+// ---------------------------------------------------------------------------
+const runtimeCaching = [
+  // Admin pages and the admin/auth/contact API: always live, never stored.
+  {
+    urlPattern: /\/admin(?:\/|$)/,
+    handler: "NetworkOnly",
+  },
+  {
+    urlPattern: new RegExp(`^${API}/api/(?:admin|auth|contact)/`),
+    handler: "NetworkOnly",
+  },
+  // Public CMS content: fresh from the network, but if it takes over 3 s (weak
+  // mobile signal) or fails, the last good copy renders instead of a spinner.
+  {
+    urlPattern: new RegExp(`^${API}/api/`),
+    handler: "NetworkFirst",
+    options: {
+      cacheName: "api-content",
+      networkTimeoutSeconds: 3,
+      expiration: { maxEntries: 32, maxAgeSeconds: DAY * 7 },
+      cacheableResponse: { statuses: [200] },
+    },
+  },
+  // Uploaded media: unique file names, so serve from cache and refresh quietly.
+  {
+    urlPattern: new RegExp(`^${API}/media/`),
+    handler: "StaleWhileRevalidate",
+    options: {
+      cacheName: "media",
+      expiration: { maxEntries: 200, maxAgeSeconds: DAY * 30, purgeOnQuotaError: true },
+      cacheableResponse: { statuses: [0, 200] },
+    },
+  },
+  // Content-hashed build output: safe to cache for good.
+  {
+    urlPattern: /\/_next\/static\//,
+    handler: "CacheFirst",
+    options: {
+      cacheName: "next-static",
+      expiration: { maxEntries: 200, maxAgeSeconds: DAY * 365, purgeOnQuotaError: true },
+      cacheableResponse: { statuses: [200] },
+    },
+  },
+  // Optimised images.
+  {
+    urlPattern: /\/_next\/image\?url=/,
+    handler: "StaleWhileRevalidate",
+    options: {
+      cacheName: "next-image",
+      expiration: { maxEntries: 200, maxAgeSeconds: DAY * 30, purgeOnQuotaError: true },
+      cacheableResponse: { statuses: [200] },
+    },
+  },
+  // Files from public/ and fonts.
+  {
+    urlPattern: /\.(?:png|jpe?g|gif|webp|avif|svg|ico|woff2?)$/i,
+    handler: "StaleWhileRevalidate",
+    options: {
+      cacheName: "static-assets",
+      expiration: { maxEntries: 200, maxAgeSeconds: DAY * 30, purgeOnQuotaError: true },
+      cacheableResponse: { statuses: [0, 200] },
+    },
+  },
+  // Pages: always the network; the cached copy is only an offline fallback, so a
+  // visitor never gets HTML from an older deploy while online.
+  {
+    urlPattern: ({ request, url }) =>
+      request.mode === "navigate" && url.origin === self.location.origin,
+    handler: "NetworkFirst",
+    options: {
+      cacheName: "pages",
+      expiration: { maxEntries: 24, maxAgeSeconds: DAY * 7 },
+      cacheableResponse: { statuses: [200] },
+    },
+  },
+];
+
 /** @type {import('next').NextConfig} */
 const baseConfig = {
   turbopack: {},
   env: {
-    SERVER: process.env.SERVER || "http://localhost:8888",
+    SERVER,
   },
+  headers,
   images: {
+    // Keep optimised variants for a day instead of Next's 60 s default, so they are
+    // not re-encoded on every visit. Upstream Cache-Control can extend this.
+    minimumCacheTTL: DAY,
     remotePatterns: [
       mediaRemotePattern(),
       {
@@ -44,11 +168,11 @@ const withPWA = withPWAInit({
   register: false,
   skipWaiting: true,
   disable: process.env.NODE_ENV === "development",
-  buildExcludes: [
-    /app-build-manifest\.json$/,
-    /middleware-manifest\.json$/,
-    /dynamic-css-manifest\.json$/,
-  ],
+  // Precache nothing (see runtimeCaching above).
+  additionalManifestEntries: [],
+  buildExcludes: [/./],
+  cacheStartUrl: false,
+  runtimeCaching,
 });
 
 export default withPWA(baseConfig);

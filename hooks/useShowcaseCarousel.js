@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { animate, useAnimationFrame, useMotionValue } from "framer-motion";
+import { animate, useMotionValue } from "framer-motion";
+import { usePageVisible } from "@/hooks/usePageVisible";
 
 const SLIDE_MS = 4800;
 const SPEED = 1 / SLIDE_MS;
@@ -32,7 +33,7 @@ export function useShowcaseCarousel({ count, reduceMotion = false, stepped = fal
   const [hoverPaused, setHoverPaused] = useState(false);
   const [manualPaused, setManualPaused] = useState(false);
   const [visible, setVisible] = useState(false);
-  const [pageHidden, setPageHidden] = useState(false);
+  const pageHidden = !usePageVisible();
 
   const baseRef = useRef(0);
   const activeRef = useRef(0);
@@ -133,13 +134,6 @@ export function useShowcaseCarousel({ count, reduceMotion = false, stepped = fal
     return () => observer.disconnect();
   }, [count]);
 
-  useEffect(() => {
-    const onVis = () => setPageHidden(document.hidden);
-    onVis();
-    document.addEventListener("visibilitychange", onVis);
-    return () => document.removeEventListener("visibilitychange", onVis);
-  }, []);
-
   useEffect(() => () => {
     window.clearTimeout(resumeRef.current);
     snapRef.current?.stop();
@@ -162,12 +156,25 @@ export function useShowcaseCarousel({ count, reduceMotion = false, stepped = fal
     }, SLIDE_MS);
     return () => window.clearInterval(timer);
   }, [stepped, canAutoplay, next]);
-  useAnimationFrame((_, delta) => {
-    if (stepped || !canAutoplayRef.current) return;
-    const nextValue = progress.get() + delta * SPEED;
-    progress.set(nextValue);
-    syncDerived(nextValue);
-  });
+  // Continuous drift. The frame loop exists only while autoplay is allowed, so an
+  // idle, hovered or offscreen carousel costs nothing per frame.
+  useEffect(() => {
+    if (stepped || !canAutoplay) return undefined;
+    let frame = 0;
+    let last = performance.now();
+    const tick = (now) => {
+      const delta = Math.min(64, now - last);
+      last = now;
+      if (canAutoplayRef.current) {
+        const nextValue = progress.get() + delta * SPEED;
+        progress.set(nextValue);
+        syncDerived(nextValue);
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [stepped, canAutoplay, progress, syncDerived]);
 
   const onPointerEnter = useCallback(() => {
     canAutoplayRef.current = false;

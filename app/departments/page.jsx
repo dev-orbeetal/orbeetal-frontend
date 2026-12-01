@@ -1,4 +1,4 @@
-import Header from "@/components/banner/Header";
+import SiteHeader from "@/components/layouts/SiteHeader";
 import PageHero from "@/components/layouts/PageHero";
 import DepartmentSection from "@/components/about/Departments";
 import CollaborationSection from "@/components/about/CollaborationSection";
@@ -12,7 +12,7 @@ export const metadata = {
 export default function DepartmentsPage() {
   return (
     <main>
-      <Header />
+      <SiteHeader />
       <PageHero
         eyebrow="Our Structure"
         title="Our"

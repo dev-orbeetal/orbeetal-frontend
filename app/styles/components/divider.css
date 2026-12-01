@@ -1,0 +1,27 @@
+/* Brand divider */
+.brand-divider {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+}
+.brand-divider::before,
+.brand-divider::after {
+  content: "";
+  height: 3px;
+  border-radius: 9999px;
+}
+.brand-divider::before {
+  width: 2.5rem;
+  background: var(--brand-primary);
+}
+.brand-divider::after {
+  width: 0.75rem;
+  background: var(--brand-accent);
+}
+.brand-divider-light::before {
+  background: var(--brand-accent);
+}
+.brand-divider-light::after {
+  background: var(--brand-accent-light);
+}

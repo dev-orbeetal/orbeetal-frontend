@@ -1,4 +1,4 @@
-import Header from "@/components/banner/Header";
+import SiteHeader from "@/components/layouts/SiteHeader";
 import PageHero from "@/components/layouts/PageHero";
 import { LEGAL_PAGES } from "@/content/legal";
 import { pageSurface, pageSurfaceToken } from "@/lib/surfaces";
@@ -10,7 +10,7 @@ export default function LegalDocument({ pageKey }) {
 
   return (
     <main>
-      <Header />
+      <SiteHeader />
       <PageHero
         eyebrow="Legal"
         title={page.title}

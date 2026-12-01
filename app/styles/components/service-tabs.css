@@ -1,0 +1,67 @@
+/* Service tabs (department and service pickers). */
+
+.service-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: var(--space-stack);
+  margin-bottom: 2.5rem;
+  padding: 0.75rem;
+  border-radius: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-padding-inline: 0.75rem;
+}
+.service-tabs::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 900px) {
+  .service-tabs {
+    justify-content: flex-start;
+  }
+}
+/* On phones the hidden-scrollbar row clipped tabs with no hint that more existed;
+   wrap them instead so every tab is visible. */
+@media (max-width: 640px) {
+  .service-tabs {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow-x: visible;
+  }
+}
+.service-tab {
+  flex: 0 0 auto;
+  min-height: 2.5rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-700);
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+.service-tab:hover {
+  border-color: color-mix(in srgb, var(--cyan) 45%, transparent);
+  background: color-mix(in srgb, var(--cyan) 8%, transparent);
+  color: var(--ink-900);
+}
+.service-tab[aria-selected="true"] {
+  background: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: var(--on-cta);
+  font-weight: 700;
+  box-shadow: var(--glow-accent);
+}
+.service-tabs .service-tab:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+}

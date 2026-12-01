@@ -1,0 +1,86 @@
+/* Page-band surfaces, textures and hero backdrops. */
+
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.hero-circuit {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+.hero-circuit-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(42rem 28rem at 80% 20%, color-mix(in srgb, var(--cyan) 14%, transparent), transparent 62%),
+    linear-gradient(105deg, var(--background) 0%, var(--surface-muted) 48%, var(--surface) 100%);
+}
+.hero-circuit-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.46;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(0, 0, 0, 0.38) 42%,
+    rgba(0, 0, 0, 0.7) 80%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(0, 0, 0, 0.38) 42%,
+    rgba(0, 0, 0, 0.7) 80%
+  );
+}
+.hero-scene-dark {
+  display: block;
+}
+
+.dot-grid {
+  background-image: radial-gradient(color-mix(in srgb, var(--cyan) 22%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Highlighted heading words. Cyan on navy stays above 3:1 at display sizes. */
+.text-gradient,
+.hero-gradient-text,
+.hero-accent-clip {
+  background: var(--highlight-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.brand-surface {
+  background:
+    radial-gradient(50rem 32rem at 88% -8%, color-mix(in srgb, var(--cyan) 16%, transparent), transparent 58%),
+    radial-gradient(36rem 24rem at 8% 110%, color-mix(in srgb, var(--cyan) 8%, transparent), transparent 55%),
+    linear-gradient(160deg, var(--cream) 0%, var(--sage) 100%);
+}
+.charcoal-surface {
+  background: var(--footer-bg);
+}
+
+/* Page bands stay in the navy family, separated by a faint cyan wash. */
+.bg-sage {
+  background:
+    radial-gradient(42rem 24rem at 100% -10%, color-mix(in srgb, var(--cyan) 8%, transparent), transparent 60%),
+    var(--sage);
+}
+.bg-pale {
+  background:
+    radial-gradient(36rem 22rem at 0% 0%, color-mix(in srgb, var(--cyan) 6%, transparent), transparent 55%),
+    var(--pale);
+}
+.bg-cream {
+  background:
+    radial-gradient(32rem 20rem at 90% 110%, color-mix(in srgb, var(--cyan) 7%, transparent), transparent 58%),
+    var(--cream);
+}

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { EASE } from "@/components/ui/motion";
+import { EASE } from "@/components/motion/variants";
 import { MOTIFS } from "./motifs";
 import { resolveMotifName } from "./resolveIllustration";
 

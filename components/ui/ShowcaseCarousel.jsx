@@ -48,7 +48,10 @@ function ShowcaseSlide({
   const isCenter = band === "is-center";
 
   useEffect(() => {
-    const sync = (value) => setBand(depthClass(Math.abs(logical - value)));
+    const sync = (value) => {
+      const next = depthClass(Math.abs(logical - value));
+      setBand((current) => (current === next ? current : next));
+    };
     sync(progress.get());
     return progress.on("change", sync);
   }, [logical, progress]);

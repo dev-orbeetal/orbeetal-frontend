@@ -1,7 +1,7 @@
-import Header from "@/components/banner/Header";
+import SiteHeader from "@/components/layouts/SiteHeader";
 import PageHero from "@/components/layouts/PageHero";
 import BoardOfDirectors from "@/components/team/BoardOfDirectors";
-import Stats from "@/components/banner/Stats";
+import HeroStats from "@/components/hero/HeroStats";
 import FinalCta from "@/components/homepage/FinalCta";
 import { pageSurface, pageSurfaceToken } from "@/lib/surfaces";
 
@@ -12,7 +12,7 @@ export const metadata = {
 export default function TeamPage() {
   return (
     <main>
-      <Header />
+      <SiteHeader />
       <PageHero
         eyebrow="Leadership"
         title="Meet the"
@@ -23,7 +23,7 @@ export default function TeamPage() {
         waveFill={pageSurfaceToken(1)}
       />
       <BoardOfDirectors showHeading={false} surface={pageSurface(1)} />
-      <Stats surface={pageSurface(2)} />
+      <HeroStats surface={pageSurface(2)} />
       <FinalCta surface={pageSurface(3)} />
     </main>
   );

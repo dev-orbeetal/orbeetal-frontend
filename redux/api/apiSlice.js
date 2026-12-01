@@ -1,9 +1,12 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { API_BASE } from "@/lib/api";
 
-const API_BASE = (process.env.SERVER || "http://localhost:8888").replace(
-  /\/+$/,
-  ""
-);
+/**
+ * Seconds that public CMS responses stay in memory after the last component using
+ * them unmounts. Moving between pages reuses them instead of refetching; the API's
+ * own Cache-Control/ETag handles freshness on full reloads.
+ */
+export const PUBLIC_CONTENT_TTL = 600;
 
 let csrfToken = "";
 

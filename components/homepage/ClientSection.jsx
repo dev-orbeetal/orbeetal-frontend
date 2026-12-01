@@ -15,14 +15,13 @@ export default function ClientSection({ surface = "bg-pale" }) {
     <section className={`section showcase-section ${surface}`}>
       <SectionShell>
         <SectionHeading
+          className="client-heading"
           eyebrow="Our Clients"
           title={
             <>
-              Trusted by{" "}
-              <span className="text-gradient">Forward-Thinking Brands</span>
+              Trusted by <span className="text-gradient">Forward-Thinking Brands</span>
             </>
           }
-          subtitle="We're proud to partner with organizations that trust us to build their most important digital products."
         />
 
         {isLoading && (

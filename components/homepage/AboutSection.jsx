@@ -6,6 +6,7 @@ import { ArrowRight, Loader2 } from "lucide-react";
 import { useGetPublishedHomepageQuery } from "@/redux/features/cms/homepageApi";
 import SectionShell from "@/components/layouts/SectionShell";
 import FeatureCardArt, { featureKind } from "@/components/homepage/FeatureCardArt";
+import { useInView } from "@/hooks/useInView";
 
 // Orthogonal route with 45° chamfers between two points: down, across, down.
 function circuitSegment(from, to) {
@@ -69,23 +70,8 @@ export default function AboutSection({ surface = "bg-cream" }) {
 
   const stageRef = useRef(null);
   const cardRefs = useRef([]);
-  const [live, setLive] = useState(false);
+  const [observeStage, live] = useInView({ threshold: 0.08, once: true, ref: stageRef });
   const circuit = useCircuit(stageRef, cardRefs, Boolean(about));
-
-  useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return undefined;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setLive(true);
-        observer.disconnect();
-      },
-      { threshold: 0.3 }
-    );
-    observer.observe(stage);
-    return () => observer.disconnect();
-  }, [about]);
 
   return (
     <section className={`section about-circuit-section ${surface}`}>
@@ -107,7 +93,7 @@ export default function AboutSection({ surface = "bg-cream" }) {
         )}
 
         {about && (
-          <div ref={stageRef} className={`about-circuit${live ? " is-live" : ""}`}>
+          <div ref={observeStage} className={`about-circuit${live ? " is-live" : ""}`}>
             {circuit ? (
               <svg
                 className="about-circuit-path"

@@ -1,6 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { apiSlice } from './api/apiSlice';
-import './features/health/healthApi';
 import './features/contact/contactApi';
 import './features/auth/authApi';
 import './features/admin/dashboardApi';

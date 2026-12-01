@@ -1,6 +1,6 @@
 "use client";
 
-import Header from "@/components/banner/Header";
+import SiteHeader from "@/components/layouts/SiteHeader";
 import { ChevronRight } from "lucide-react";
 import SectionTransition from "@/components/ui/SectionTransition";
 import { pageSurface, pageSurfaceToken } from "@/lib/surfaces";
@@ -16,7 +16,7 @@ export default function StatusPage({
 }) {
   return (
     <main>
-      <Header />
+      <SiteHeader />
       <section className={`${pageSurface(0)} relative overflow-hidden text-ink-900`}>
         <div className="hero-grid-bg pointer-events-none absolute inset-0 opacity-30" />
 

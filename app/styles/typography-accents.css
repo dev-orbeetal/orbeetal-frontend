@@ -1,0 +1,15 @@
+/* Technical accent — JetBrains Mono for numbers, codes and status text. */
+.font-tech {
+  font-family: var(--font-code);
+  font-weight: 600;
+  font-stretch: normal;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Testimonial quote mark — Science Gothic slanted with high stroke contrast. */
+.quote-glyph {
+  font-weight: 800;
+  font-stretch: 140%;
+  font-variation-settings: "slnt" -10, "CTRS" 70;
+}

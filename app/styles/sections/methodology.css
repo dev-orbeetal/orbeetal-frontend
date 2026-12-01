@@ -1,0 +1,296 @@
+/* Methodology: section frame and the rising deck of step cards. */
+
+.method-section {
+  overflow: hidden;
+  isolation: isolate;
+}
+/* Blueprint grid texture across the whole section: fine 44px cells, faint lines. */
+.method-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(120, 160, 200, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 160, 200, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-position: center top;
+  pointer-events: none;
+}
+
+/* ---------- Layout ---------- */
+.deck {
+  --card-h: 23rem;   /* height of every card */
+  --rise: 2rem;      /* how much each card sits above the one before it */
+  --strip: 4.25rem;  /* visible width of a collapsed card */
+  --tuck: 2rem;      /* how far a collapsed card slides under its neighbour */
+  position: relative;
+  display: grid;
+  gap: 2.5rem;
+}
+.deck-head { max-width: 34rem; }
+.deck-subtitle {
+  margin: 0.9rem 0 0;
+  color: var(--ink-500);
+  font-size: var(--text-lead);
+  line-height: var(--leading-body);
+}
+
+.deck-cards {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.deck-slot {
+  position: relative;
+  opacity: 0;
+  transform: translateY(24px);
+}
+.deck.is-live .deck-slot {
+  animation: deck-slot-in 0.6s var(--ease-out) forwards;
+  animation-delay: calc(0.1s + var(--i) * 0.09s);
+}
+
+/* The card face: border and fill only. Text sits in the strip and panel above it. */
+.deck-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  border: 1px solid color-mix(in srgb, var(--cyan) 26%, transparent);
+  background:
+    radial-gradient(14rem 8rem at 30% 0%, color-mix(in srgb, var(--cyan) 8%, transparent), transparent 70%),
+    linear-gradient(165deg, #1c3049, #111f34);
+  box-shadow: -10px 0 24px -14px rgba(2, 8, 18, 0.9), 0 18px 34px -18px rgba(2, 8, 18, 0.85);
+  transition:
+    left 0.55s var(--ease-out),
+    right 0.55s var(--ease-out),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.deck-slot.is-active .deck-card {
+  border-color: var(--cyan);
+  background:
+    radial-gradient(18rem 10rem at 20% 0%, color-mix(in srgb, var(--cyan) 14%, transparent), transparent 70%),
+    linear-gradient(165deg, #20385a, #13233b);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--cyan) 30%, transparent),
+    0 0 34px -6px color-mix(in srgb, var(--cyan) 40%, transparent),
+    0 24px 44px -20px rgba(2, 8, 18, 0.9);
+}
+
+/* Collapsed strip: number, icon and the step name set vertically. */
+.deck-strip {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1rem 0 1rem;
+  border: 0;
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--ink-500);
+  cursor: pointer;
+  transition: opacity 0.25s ease, color 0.25s ease;
+}
+.deck-strip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.deck-strip:hover { color: var(--ink-900); }
+.deck-strip-icon {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--cyan) 30%, transparent);
+  background: color-mix(in srgb, var(--cyan) 10%, transparent);
+  color: var(--cyan);
+}
+.deck-label {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  word-spacing: -0.55em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+.deck-num {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+
+/* Open panel: shown only on the active card. */
+.deck-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-width: 15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.25rem 1.4rem 1.4rem;
+  overflow: hidden;
+  isolation: isolate;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+.deck-slot.is-active .deck-strip { opacity: 0; pointer-events: none; }
+.deck-slot.is-active .deck-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.35s ease 0.22s, transform 0.45s var(--ease-out) 0.22s, visibility 0s 0.22s;
+}
+.deck-icon {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  border-radius: 0.7rem;
+  background: var(--cyan);
+  color: #0b1424;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--cyan) 55%, transparent);
+}
+.deck-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 750;
+  line-height: 1.15;
+  color: var(--ink-900);
+}
+/* The inner "details" box. */
+.deck-details {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.2rem 0 0;
+  padding: 0.9rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--cyan) 24%, transparent);
+  background: rgba(8, 16, 30, 0.55);
+  list-style: none;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  color: var(--ink-500);
+}
+.deck-details li::before { content: "› "; color: var(--cyan); font-weight: 700; }
+.deck-slot.is-active .deck-details li {
+  animation: deck-point-in 0.4s var(--ease-out) both;
+  animation-delay: calc(0.3s + var(--p) * 0.06s);
+}
+
+/* Phones: a stepped list of title rows; tapping one opens its details (an accordion). */
+@media (max-width: 767.98px) {
+  .deck-cards { display: grid; gap: 0.75rem; }
+  .deck-slot { margin-left: calc(var(--i) * 12% / (var(--steps) - 1)); }
+  .deck-card,
+  .deck-slot.is-active .deck-card { inset: 0; }
+  .deck-strip,
+  .deck-slot.is-active .deck-strip {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    flex-direction: row;
+    gap: 0.8rem;
+    padding: 0.85rem 1rem;
+    text-align: left;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .deck-slot.is-active .deck-strip { color: var(--ink-900); }
+  .deck-slot.is-active .deck-strip-icon {
+    background: var(--cyan);
+    color: #0b1424;
+    box-shadow: 0 0 14px color-mix(in srgb, var(--cyan) 55%, transparent);
+  }
+  .deck-label {
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 750;
+    letter-spacing: 0;
+    word-spacing: normal;
+    text-transform: none;
+  }
+  .deck-strip .deck-num { order: 3; margin-left: auto; }
+  /* The title row already names the step, so the open panel shows only the details. */
+  .deck-panel {
+    position: relative;
+    display: none;
+    min-width: 0;
+    padding: 0 1rem 1rem;
+  }
+  .deck-slot.is-active .deck-panel {
+    display: flex;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+    animation: deck-panel-open 0.35s var(--ease-out);
+  }
+  .deck-panel .deck-icon,
+  .deck-panel .deck-title { display: none; }
+  .deck-details { margin: 0; }
+}
+@keyframes deck-panel-open { from { opacity: 0; transform: translateY(-6px); } }
+
+/* Tablet and up: the fanned, rising deck. */
+@media (min-width: 768px) {
+  .deck-cards {
+    height: calc(var(--card-h) + (var(--steps) - 1) * var(--rise));
+  }
+  .deck-slot {
+    flex: 0 0 var(--strip);
+    height: var(--card-h);
+    margin-top: calc((var(--steps) - 1 - var(--i)) * var(--rise));
+    transition: flex 0.55s var(--ease-out);
+  }
+  .deck-slot.is-active { flex: 1 1 0; min-width: 0; }
+  /* Collapsed cards slide under the neighbour that is nearer the open card. */
+  .deck-slot.is-before .deck-card { right: calc(-1 * var(--tuck)); }
+  .deck-slot.is-after .deck-card { left: calc(-1 * var(--tuck)); }
+}
+
+/* Wide screens: heading on the left, deck on the right. */
+@media (min-width: 1100px) {
+  .deck {
+    --card-h: 25rem;
+    --rise: 2.4rem;
+    --strip: 4.5rem;
+    grid-template-columns: minmax(16rem, 21rem) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 3.5rem;
+  }
+  .deck-status,
+  .deck-cards { grid-column: 2; }
+  .deck-status { justify-self: center; }
+  .deck-panel { padding: 1.5rem 1.6rem 1.6rem; }
+}
+
+@keyframes deck-slot-in { to { opacity: 1; transform: none; } }
+@keyframes deck-point-in { from { opacity: 0; transform: translateX(-6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .deck .deck-slot,
+  .deck.is-live .deck-slot { opacity: 1; transform: none; animation: none; }
+  .deck-slot,
+  .deck-card,
+  .deck-strip,
+  .deck-panel,
+  .deck-slot.is-active .deck-panel { transition: none; }
+  .deck-slot.is-active .deck-details li,
+  .deck-slot.is-active .deck-panel { animation: none; }
+}

@@ -1,4 +1,4 @@
-import { apiSlice } from "@/redux/api/apiSlice";
+import { apiSlice, PUBLIC_CONTENT_TTL } from "@/redux/api/apiSlice";
 
 const testimonialListTag = { type: "Testimonial", id: "LIST" };
 
@@ -6,6 +6,7 @@ export const testimonialsApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getPublishedTestimonials: builder.query({
       query: () => "api/testimonials/",
+      keepUnusedDataFor: PUBLIC_CONTENT_TTL,
       providesTags: [testimonialListTag],
     }),
     getAdminTestimonials: builder.query({

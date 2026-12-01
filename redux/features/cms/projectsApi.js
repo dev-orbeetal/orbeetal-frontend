@@ -1,4 +1,4 @@
-import { apiSlice } from "@/redux/api/apiSlice";
+import { apiSlice, PUBLIC_CONTENT_TTL } from "@/redux/api/apiSlice";
 
 const projectListTag = { type: "Project", id: "LIST" };
 
@@ -16,6 +16,7 @@ export const projectsApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getPublishedProjects: builder.query({
       query: () => "api/projects/",
+      keepUnusedDataFor: PUBLIC_CONTENT_TTL,
       providesTags: [projectListTag],
     }),
     getAdminProjects: builder.query({

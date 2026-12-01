@@ -1,0 +1,28 @@
+/* Accessible focus ring — turquoise, 2px with a 3px offset. */
+.btn:focus-visible,
+.icon-btn:focus-visible,
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[role="tab"]:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+.charcoal-surface a:focus-visible,
+.charcoal-surface button:focus-visible,
+footer a:focus-visible,
+footer button:focus-visible {
+  outline-color: var(--brand-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

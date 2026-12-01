@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
@@ -20,6 +21,9 @@ export function projectKicker(project) {
  * Project showcase card. At rest it shows the image, category and title; on hover
  * or keyboard focus a glass panel rises from the bottom and reveals the description,
  * feature tags and call to action in a staggered sequence.
+ *
+ * Touch screens have no hover, so the first tap opens the same reveal and a second
+ * tap follows the link (or runs onClick). Tapping anywhere else closes it again.
  */
 export default function FeatureTile({
   image,
@@ -34,6 +38,40 @@ export default function FeatureTile({
   onClick,
   priority = false,
 }) {
+  const tileRef = useRef(null);
+  const pointerRef = useRef("");
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const close = (event) => {
+      if (!tileRef.current?.contains(event.target)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [open]);
+
+  const tapProps = {
+    ref: tileRef,
+    className: `feature-tile${open ? " is-open" : ""}`,
+    // A mouse opens the reveal on hover; touch and pen open it on the first tap.
+    onPointerEnter: (event) => event.pointerType === "mouse" && setOpen(true),
+    onPointerLeave: (event) => event.pointerType === "mouse" && setOpen(false),
+    onPointerDown: (event) => {
+      pointerRef.current = event.pointerType;
+    },
+    onClick: (event) => {
+      const touch = pointerRef.current && pointerRef.current !== "mouse";
+      pointerRef.current = "";
+      if (touch && !open) {
+        event.preventDefault();
+        setOpen(true);
+        return;
+      }
+      onClick?.(event);
+    },
+  };
+
   const points = (features || [])
     .map((item) => String(item || "").trim())
     .filter(Boolean)
@@ -90,7 +128,7 @@ export default function FeatureTile({
   if (href) {
     return (
       <a
-        className="feature-tile"
+        {...tapProps}
         href={href}
         target={external ? "_blank" : undefined}
         rel={external ? "noopener noreferrer" : undefined}
@@ -103,11 +141,11 @@ export default function FeatureTile({
 
   if (onClick) {
     return (
-      <button type="button" className="feature-tile" onClick={onClick} aria-label={title}>
+      <button type="button" {...tapProps} aria-label={title}>
         {inner}
       </button>
     );
   }
 
-  return <div className="feature-tile">{inner}</div>;
+  return <div {...tapProps}>{inner}</div>;
 }

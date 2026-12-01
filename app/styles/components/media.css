@@ -1,0 +1,23 @@
+/* Icon wells and media frames. */
+
+.icon-well {
+  display: inline-flex;
+  height: var(--icon-well-size);
+  width: var(--icon-well-size);
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-icon);
+  background: color-mix(in srgb, var(--cyan) 14%, transparent);
+  color: var(--cyan-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cyan) 38%, transparent);
+}
+
+.media-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-media);
+  border: 1px solid var(--line);
+  background: var(--pale);
+  box-shadow: var(--shadow-sm);
+}

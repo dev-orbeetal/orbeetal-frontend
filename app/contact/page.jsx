@@ -1,6 +1,6 @@
-import Header from "@/components/banner/Header";
+import SiteHeader from "@/components/layouts/SiteHeader";
 import PageHero from "@/components/layouts/PageHero";
-import ContactSection from "@/components/contact-section/ContactSection";
+import ContactSection from "@/components/contact/ContactSection";
 import { pageSurface, pageSurfaceToken } from "@/lib/surfaces";
 
 export const metadata = {
@@ -10,7 +10,7 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <main>
-      <Header />
+      <SiteHeader />
       <PageHero
         eyebrow="Get In Touch"
         title="Ready to"

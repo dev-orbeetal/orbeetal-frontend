@@ -1,4 +1,4 @@
-import Header from "@/components/banner/Header";
+import SiteHeader from "@/components/layouts/SiteHeader";
 import PageHero from "@/components/layouts/PageHero";
 import FAQSection from "@/components/faq/FAQSection";
 import React from "react";
@@ -12,7 +12,7 @@ export const metadata = {
 function FAQPage() {
   return (
     <main>
-      <Header />
+      <SiteHeader />
       <PageHero
         eyebrow="Help Center"
         title="Frequently asked"

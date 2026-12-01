@@ -161,3 +161,16 @@
     stroke-dashoffset: 0;
   }
 }
+
+/* Low-end devices and Save-Data: keep the art still (see lib/motionTier.js). */
+:global(html[data-motion="lite"]) .flow,
+:global(html[data-motion="lite"]) .orbit,
+:global(html[data-motion="lite"]) .pulse,
+:global(html[data-motion="lite"]) .float,
+:global(html[data-motion="lite"]) .scan,
+:global(html[data-motion="lite"]) .check,
+:global(html[data-motion="lite"]) .bar,
+:global(html[data-motion="lite"]) .trend,
+:global(html[data-motion="lite"]) .ripple {
+  animation: none;
+}

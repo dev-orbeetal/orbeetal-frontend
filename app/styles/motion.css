@@ -1,0 +1,53 @@
+/* Motion and rendering budget. Loaded last so these rules win.
+   See components/motion/MotionGovernor.jsx and lib/motionTier.js. */
+
+/* 1. Sections scrolled out of view freeze every CSS animation inside them, so
+      infinite loops cost nothing while the visitor reads another part of the page. */
+[data-offscreen],
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
+}
+
+/* 2. backdrop-filter re-blurs whatever is moving behind it, on every frame.
+      The header, hero nav and open tiles sit on top of the canvas and the
+      illustrated scenes, so the frost was making every animation stutter.
+      A denser fill reads the same and stays on the compositor. */
+.site-header,
+.hero-service-nav,
+.feature-tile-badge,
+.feature-tile-go,
+.about-circuit-story,
+.feature-tile.is-open .feature-tile-body {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.site-header {
+  background-color: color-mix(in srgb, var(--sage) 96%, transparent);
+}
+.feature-tile.is-open .feature-tile-body {
+  background-color: rgba(14, 24, 40, 0.9);
+}
+.hero-service-nav {
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+}
+.feature-tile-badge,
+.feature-tile-go {
+  background: rgba(14, 22, 36, 0.88);
+}
+.about-circuit-story {
+  background: color-mix(in srgb, #0c1a2e 92%, transparent);
+}
+
+/* 3. Low-end devices and Save-Data (html[data-motion="lite"]): decorative infinite
+      loops stop. One-shot entrance animations and interaction feedback stay. */
+html[data-motion="lite"] .explore-launch,
+html[data-motion="lite"] .explore-launch::after,
+html[data-motion="lite"] .explore-launch-arrow,
+html[data-motion="lite"] .orbit-path,
+html[data-motion="lite"] .orbit-node.is-active,
+html[data-motion="lite"] .door-cta-lock,
+html[data-motion="lite"] .about-circuit.is-live .about-circuit-pulse {
+  animation: none;
+}

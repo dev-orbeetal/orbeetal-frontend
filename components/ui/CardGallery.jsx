@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
 import { imageFit } from "@/lib/projectImages";
+import { useInView } from "@/hooks/useInView";
+import { usePageVisible } from "@/hooks/usePageVisible";
 
 const INTERVAL_MS = 3600;
 
@@ -29,11 +31,22 @@ export default function CardGallery({
   const signature = images.join("|");
   const [index, setIndex] = useState(0);
   const count = images.length;
+  // Cycle only while the card is on screen and the tab is visible.
+  const [observeRoot, inView] = useInView({ rootMargin: "100px", ref: rootRef });
+  const pageVisible = usePageVisible();
+  const cycling = inView && pageVisible;
+  // Images mount progressively (current + next), so a card never downloads its
+  // whole gallery up front. Mounted images stay mounted for the crossfade.
+  const [mounted, setMounted] = useState(Math.min(count, 2));
+
+  useEffect(() => {
+    setMounted((current) => Math.max(current, Math.min(count, (index % Math.max(count, 1)) + 2)));
+  }, [index, count]);
 
   useEffect(() => {
     const motionOff =
       reduce || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (count < 2 || motionOff) return undefined;
+    if (count < 2 || motionOff || !cycling) return undefined;
     const delay = 900 + (phase % 6) * 480;
     let intervalId = 0;
     const timeoutId = window.setTimeout(() => {
@@ -48,17 +61,17 @@ export default function CardGallery({
       window.clearTimeout(timeoutId);
       window.clearInterval(intervalId);
     };
-  }, [count, phase, reduce, signature]);
+  }, [count, phase, reduce, signature, cycling]);
 
   if (!count) {
-    return <div className="drag-rail-media" ref={rootRef} />;
+    return <div className="drag-rail-media" ref={observeRoot} />;
   }
 
   const active = index % count;
 
   return (
-    <div className="drag-rail-media" ref={rootRef} aria-hidden={alt ? undefined : true}>
-      {images.map((src, imageIndex) => {
+    <div className="drag-rail-media" ref={observeRoot} aria-hidden={alt ? undefined : true}>
+      {images.slice(0, Math.max(mounted, active + 1)).map((src, imageIndex) => {
         const fit = imageFit(src);
         const selected = imageIndex === active;
         return (

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Loader2, Mail, ArrowLeft, Phone, MapPin, Globe, Linkedin, Github, Facebook, Instagram, Twitter, Youtube, Dribbble, PenTool, ExternalLink } from "lucide-react";
-import Header from "@/components/banner/Header";
+import SiteHeader from "@/components/layouts/SiteHeader";
 import { useGetPublishedTeamQuery } from "@/redux/features/cms/teamApi";
 import { slugify } from "@/lib/slug";
 import { pageSurface } from "@/lib/surfaces";
@@ -30,7 +30,7 @@ export default function TeamProfilePage() {
 
   return (
     <main>
-      <Header />
+      <SiteHeader />
       <section className={`section ${pageSurface(0)} pt-28 sm:pt-32`}>
         <SectionShell>
           <Link href="/team" className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-ink transition-colors hover:text-accent-ink">

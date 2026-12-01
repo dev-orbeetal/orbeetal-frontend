@@ -8,6 +8,7 @@ import SectionShell from "@/components/layouts/SectionShell";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { useGetPublishedTeamQuery } from "@/redux/features/cms/teamApi";
 import { teamPath } from "@/lib/slug";
+import { useInView } from "@/hooks/useInView";
 
 // Asymmetric board layout: seven director slots around a central logo tile.
 // Members fill the slots in sort order; slot names map to grid areas in globals.css.
@@ -76,7 +77,7 @@ function DirectorCard({ member, slot, index }) {
   const stats = track(member);
 
   return (
-    <li className={`board-slot board-slot--${slot.area}`}>
+    <li className={`board-slot board-slot--${slot.area}`} style={{ "--step": index }}>
       <Link
         href={teamPath(member)}
         className={`board-card board-card--${slot.shape}`}
@@ -102,7 +103,7 @@ function DirectorCard({ member, slot, index }) {
 
 function LogoTile() {
   return (
-    <li className="board-slot board-slot--logo" aria-hidden>
+    <li className="board-slot board-slot--logo" style={{ "--step": 3 }} aria-hidden>
       <div className="board-logo">
         <span className="board-logo-frame">
           <BrandLogo size={34} className="board-logo-img" alt="" />
@@ -123,9 +124,14 @@ export default function BoardOfDirectors({ showHeading = true, surface = "bg-cre
   const board = members.slice(0, SLOTS.length);
   const extra = members.slice(SLOTS.length);
   const complete = board.length === SLOTS.length;
+  const [observe, seen] = useInView({ threshold: 0.12, once: true });
 
   return (
-    <section className={`section board-section ${surface}`} aria-labelledby="board-heading">
+    <section
+      ref={observe}
+      className={`section board-section scroll-reveal${seen ? " is-live" : ""} ${surface}`}
+      aria-labelledby="board-heading"
+    >
       <SectionShell>
         {showHeading ? (
           <div id="board-heading">

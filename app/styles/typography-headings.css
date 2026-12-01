@@ -1,0 +1,45 @@
+/* Headings — one scale for the whole site. */
+
+.hero-title {
+  font-size: var(--text-display);
+  font-weight: 800;
+  font-stretch: var(--stretch-display);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  color: var(--ink-900);
+}
+.page-title {
+  font-size: var(--text-h1);
+  font-weight: 800;
+  font-stretch: var(--stretch-display);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  color: var(--ink-900);
+}
+.section-title {
+  font-size: var(--text-h2);
+  font-weight: 750;
+  font-stretch: var(--stretch-heading);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  color: var(--ink-900);
+}
+.section-title-light {
+  color: var(--on-brand);
+}
+.lead {
+  font-size: var(--text-lead);
+  line-height: var(--leading-body);
+  color: var(--ink-500);
+}
+.section-subtitle {
+  margin-top: var(--space-heading);
+  max-width: 40rem;
+  font-size: var(--text-lead);
+  font-weight: 400;
+  line-height: var(--leading-body);
+  color: var(--ink-500);
+}
+.section-subtitle-light {
+  color: var(--on-brand-muted);
+}

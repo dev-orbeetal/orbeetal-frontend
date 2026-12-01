@@ -1,4 +1,4 @@
-import Header from "@/components/banner/Header";
+import SiteHeader from "@/components/layouts/SiteHeader";
 import PageHero from "@/components/layouts/PageHero";
 import OurServices from "@/components/services/Services";
 import ServicesEdge from "@/components/services/ServicesEdge";
@@ -15,7 +15,7 @@ export const metadata = {
 export default function ServicesPage() {
   return (
     <main>
-      <Header />
+      <SiteHeader />
       <PageHero
         eyebrow="What We Offer"
         title="Strategic"

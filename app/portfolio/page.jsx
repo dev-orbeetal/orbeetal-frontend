@@ -1,4 +1,4 @@
-import Header from "@/components/banner/Header";
+import SiteHeader from "@/components/layouts/SiteHeader";
 import PageHero from "@/components/layouts/PageHero";
 import PortfolioCatalog from "@/components/portfolio/PortfolioCatalog";
 import { pageSurface, pageSurfaceToken } from "@/lib/surfaces";
@@ -12,7 +12,7 @@ export const metadata = {
 export default function PortfolioPage() {
   return (
     <main>
-      <Header />
+      <SiteHeader />
       <PageHero
         eyebrow="Portfolio"
         title="Work we're"

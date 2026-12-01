@@ -1,0 +1,235 @@
+/* ============================================================
+   ORBEETAL v2 — Brand System
+   Single dark theme: deep navy canvas, elevated surfaces, turquoise glow.
+   Text tokens meet WCAG AA (4.5:1) on the canvas and elevated surfaces.
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+  --background: #081426;
+  --foreground: #e8eef6;
+
+  /* Page bands: canvas → recessed → elevated (see lib/surfaces.js). */
+  --sage: #081426;
+  --cream: #0c1a2e;
+  --pale: #112240;
+  --surface: #112240;
+  --surface-muted: #0c1a2e;
+  --surface-soft: #173056;
+  --line: rgba(168, 184, 204, 0.16);
+  --line-strong: rgba(34, 211, 238, 0.4);
+  --card-tint: #173056;
+
+  --hero-bg: #081426;
+  --hero-accent: #22d3ee;
+  --hero-accent-light: #67e8f9;
+  --hero-muted: #94a3b8;
+  --hero-border: rgba(168, 184, 204, 0.16);
+
+  --brand-primary: #22d3ee;
+  --brand-primary-dark: #0891b2;
+  --brand-primary-deep: #06101f;
+  --brand-primary-soft: #67e8f9;
+
+  --brand-accent: #22d3ee;
+  --brand-accent-dark: #0891b2;
+  --brand-accent-deep: #0e7490;
+  --brand-accent-light: #67e8f9;
+  --accent-ink: #67e8f9;
+
+  --cyan: #22d3ee;
+  --cyan-ink: #67e8f9;
+  --navy: #112240;
+  --teal: #22d3ee;
+  --teal-dark: #0891b2;
+  --on-primary: #081426;
+
+  --charcoal: #06101f;
+  --charcoal-dark: #06101f;
+
+  --ink-900: #ffffff;
+  --ink-800: #e8eef6;
+  --ink-700: #c5d0de;
+  --ink-600: #a8b8cc;
+  --ink-500: #94a3b8;
+  --ink-400: #7c8ba0;
+
+  --on-brand: #ffffff;
+  --on-brand-muted: #94a3b8;
+  --on-cta: #081426;
+  --footer-bg: #06101f;
+  --grid-line: rgba(34, 211, 238, 0.08);
+
+  --highlight-gradient: linear-gradient(90deg, #22d3ee 0%, #67e8f9 100%);
+  --focus-ring: #22d3ee;
+
+  /* Status: errors and destructive actions. --danger-ink is AA on every surface. */
+  --danger: #ef4444;
+  --danger-ink: #fca5a5;
+  --danger-line: #f87171;
+  --danger-deep: #7f1d1d;
+  --danger-surface: #3f1d2a;
+
+  --shadow-sm: 0 1px 2px rgba(4, 10, 20, 0.45);
+  --shadow-md: 0 10px 28px rgba(4, 10, 20, 0.42);
+  --shadow-lg: 0 22px 48px rgba(4, 10, 20, 0.55);
+  --shadow-brand: 0 0 0 1px rgba(34, 211, 238, 0.28), 0 12px 32px -8px rgba(34, 211, 238, 0.45);
+  --shadow-accent: 0 0 0 1px rgba(34, 211, 238, 0.35), 0 14px 32px -8px rgba(34, 211, 238, 0.5);
+  --glow-accent: 0 0 28px rgba(34, 211, 238, 0.28);
+
+  /* Radius family */
+  --radius-card: 1.25rem;
+  --radius-media: 1.25rem;
+  --radius-control: 9999px;
+  --radius-field: 0.75rem;
+  --radius-icon: 0.75rem;
+
+  /* Icon wells */
+  --icon-well-size: 2.75rem;
+
+  /* Type scale — fluid between 360px and 1440px viewports */
+  --text-display: clamp(2.125rem, 1.6rem + 2.2vw, 3.25rem);
+  --text-h1: clamp(2.125rem, 1.6rem + 2.3vw, 3.375rem);
+  --text-h2: clamp(1.75rem, 1.35rem + 1.75vw, 2.75rem);
+  --text-h3: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-lead: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --leading-display: 1.08;
+  --leading-heading: 1.14;
+  --leading-body: 1.65;
+  --tracking-display: -0.022em;
+  --tracking-heading: -0.016em;
+  --tracking-label: 0.14em;
+
+  /* Type voices — Science Gothic's width axis (wdth 50–200) via font-stretch.
+     Body reads at normal width; headings, UI labels and big figures widen. */
+  --stretch-body: 95%;
+  --stretch-condensed: 85%;
+  --stretch-ui: 108%;
+  --stretch-heading: 110%;
+  --stretch-display: 115%;
+  --stretch-figure: 130%;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.18s;
+  --dur-base: 0.28s;
+
+  /* Spacing scale */
+  --space-section: clamp(3.5rem, 2.6rem + 3.6vw, 6rem);
+  --space-section-md: var(--space-section);
+  --space-stack: clamp(2.25rem, 1.9rem + 1.4vw, 3.25rem);
+  --space-heading: 1rem;
+  --space-card: 1.25rem;
+
+  /* Page frame. Side gutters are 60% of the space beyond a 1280px column. */
+  --page-padding: clamp(16px, 2.4vw, 43px);
+  --content-max: calc(0.6 * 1280px + 40vw);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --breakpoint-*: initial;
+  --breakpoint-370: 370px;
+  --breakpoint-400: 400px;
+  --breakpoint-450: 450px;
+  --breakpoint-500: 500px;
+  --breakpoint-550: 550px;
+  --breakpoint-600: 600px;
+  --breakpoint-650: 650px;
+  --breakpoint-700: 700px;
+  --breakpoint-750: 750px;
+  --breakpoint-800: 800px;
+  --breakpoint-850: 850px;
+  --breakpoint-900: 900px;
+  --breakpoint-950: 950px;
+  --breakpoint-1000: 1000px;
+  --breakpoint-1050: 1050px;
+  --breakpoint-xs: 380px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-2xl: 1400px;
+  --breakpoint-3xl: 1600px;
+  --breakpoint-4xl: 1700px;
+
+  --color-primary: var(--brand-primary);
+  --color-primary-dark: var(--brand-primary-dark);
+  --color-primary-deep: var(--brand-primary-deep);
+  --color-primary-soft: var(--brand-primary-soft);
+  --color-primary-light: color-mix(in srgb, var(--cyan) 16%, var(--surface));
+  --color-emerald: var(--cyan);
+  --color-cyan: var(--cyan);
+  --color-cyan-ink: var(--cyan-ink);
+  --color-on-primary: var(--on-primary);
+  --color-on-cta: var(--on-cta);
+  --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
+
+  --color-accent: var(--brand-accent);
+  --color-accent-dark: var(--brand-accent-dark);
+  --color-accent-deep: var(--brand-accent-deep);
+  --color-accent-light: var(--brand-accent-light);
+  --color-accent-ink: var(--accent-ink);
+
+  --color-secondary: var(--brand-primary);
+  --color-secondary-light: var(--cyan);
+
+  --color-charcoal: var(--charcoal);
+
+  --color-ink-900: var(--ink-900);
+  --color-ink-800: var(--ink-800);
+  --color-ink-700: var(--ink-700);
+  --color-ink-600: var(--ink-600);
+  --color-ink-500: var(--ink-500);
+  --color-ink-400: var(--ink-400);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-soft: var(--surface-soft);
+  --color-cream: var(--cream);
+  --color-sage: var(--sage);
+  --color-pale: var(--pale);
+  --color-navy: var(--navy);
+  --color-teal: var(--teal);
+  --color-teal-dark: var(--teal-dark);
+
+  --font-sans: var(--font-text);
+  --font-mono: var(--font-code);
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  width: 100%;
+  color-scheme: dark;
+}
+
+body {
+  /* Font stacks live on body: next/font sets --font-science-gothic and
+     --font-jetbrains-mono on this element, so :root can't resolve them.
+     (@theme inline doesn't emit --font-sans/--font-mono at runtime.) */
+  --font-text: var(--font-science-gothic), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-code: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-text);
+  font-stretch: var(--stretch-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  max-width: 100vw;
+  width: 100%;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}

@@ -7,7 +7,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import BasisBadge from "./BasisBadge";
 import BrandLogo from "@/components/brand/BrandLogo";
 import { FOOTER_NAV, LEGAL_NAV, SITE } from "@/lib/site";
-import { useSiteBrand } from "@/lib/useSiteBrand";
+import { useSiteBrand } from "@/hooks/useSiteBrand";
 import SectionShell from "@/components/layouts/SectionShell";
 
 const socialLinks = [

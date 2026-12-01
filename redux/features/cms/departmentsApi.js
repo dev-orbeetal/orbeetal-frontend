@@ -1,4 +1,4 @@
-import { apiSlice } from "@/redux/api/apiSlice";
+import { apiSlice, PUBLIC_CONTENT_TTL } from "@/redux/api/apiSlice";
 
 const departmentListTag = { type: "Department", id: "LIST" };
 
@@ -6,6 +6,7 @@ export const departmentsApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getPublishedDepartments: builder.query({
       query: () => "api/departments/",
+      keepUnusedDataFor: PUBLIC_CONTENT_TTL,
       providesTags: [departmentListTag],
     }),
     getAdminDepartments: builder.query({

@@ -1,0 +1,159 @@
+/* Brand logo, loader, first-visit splash and route loader. */
+
+/* ---------- Brand logo ---------- */
+.brand-logo {
+  --logo-size: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--logo-size) * 0.26);
+  color: var(--ink-900);
+  line-height: 1;
+}
+.brand-logo-mark {
+  width: var(--logo-size);
+  height: var(--logo-size);
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 calc(var(--logo-size) * 0.18) rgba(34, 125, 200, 0.35));
+}
+.brand-logo-word {
+  font-size: calc(var(--logo-size) * 0.62);
+  font-weight: 750;
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* ---------- Brand loader ---------- */
+.brand-loader {
+  --loader-size: clamp(5.5rem, 4.5rem + 4vw, 7.5rem);
+  --loader-cycle: 2.4s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+}
+.brand-loader-stage {
+  position: relative;
+  width: calc(var(--loader-size) * 1.45);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.brand-loader-orbit {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.brand-loader-ring {
+  fill: none;
+  stroke: color-mix(in srgb, var(--cyan) 16%, transparent);
+  stroke-width: 0.4;
+  stroke-dasharray: 0.6 2.4;
+}
+.brand-loader-comet {
+  transform-origin: 50px 50px;
+  animation: brand-orbit var(--loader-cycle) cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+}
+.brand-loader-comet > circle:first-child {
+  fill: none;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  /* ~a quarter of the circumference (2πr ≈ 295) as a fading tail ending at the head. */
+  stroke-dasharray: 74 222;
+  stroke-dashoffset: 74;
+  transform: rotate(0deg);
+}
+.brand-loader-head {
+  fill: #e6fbff;
+  filter: drop-shadow(0 0 2px #22d3ee) drop-shadow(0 0 4px #22d3ee);
+}
+.brand-loader-mark {
+  width: var(--loader-size);
+  height: var(--loader-size);
+  overflow: visible;
+  filter: drop-shadow(0 0 18px rgba(33, 107, 173, 0.45));
+  animation: brand-breathe calc(var(--loader-cycle) * 2) ease-in-out infinite;
+}
+.brand-loader-base { opacity: 0.55; }
+/* Each segment brightens in turn, so light travels along the spiral's curl. */
+.brand-loader-seg {
+  opacity: 0.25;
+  transform-origin: 300px 300px;
+  animation: brand-seg var(--loader-cycle) ease-in-out infinite;
+  animation-delay: calc(var(--seg) * var(--loader-cycle) / 7);
+}
+.brand-loader-word {
+  margin: 0;
+  padding-left: 0.5em;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: transparent;
+  background: linear-gradient(90deg, #4b6584 0%, #4b6584 40%, #e6fbff 50%, #4b6584 60%, #4b6584 100%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: brand-shimmer calc(var(--loader-cycle) * 1.25) linear infinite;
+}
+@keyframes brand-orbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes brand-seg {
+  0%, 100% { opacity: 0.25; }
+  28% { opacity: 1; }
+  60% { opacity: 0.35; }
+}
+@keyframes brand-breathe {
+  0%, 100% { transform: scale(0.97); }
+  50% { transform: scale(1.02); }
+}
+@keyframes brand-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -50% 0; }
+}
+
+.site-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(38rem 26rem at 50% 45%, rgba(33, 107, 173, 0.16), transparent 70%),
+    #081426;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+  /* Safety net if the dismiss script never runs: never cover the page for long. */
+  animation: splash-fallback 0.4s ease 2.5s forwards;
+}
+/* Later pages in the same session skip the splash before first paint. */
+html[data-splash="seen"] .site-splash {
+  display: none;
+}
+.site-splash.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+}
+.site-splash.is-leaving .brand-loader {
+  transform: scale(1.06);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes splash-fallback {
+  to { opacity: 0; visibility: hidden; }
+}
+.route-loader {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  background: var(--background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-loader-comet,
+  .brand-loader-mark,
+  .brand-loader-seg,
+  .brand-loader-word { animation: none; }
+  .brand-loader-seg { opacity: 1; }
+  .brand-loader-word { color: #7f93ab; background: none; }
+  .site-splash { transition-duration: 0.01ms; }
+}

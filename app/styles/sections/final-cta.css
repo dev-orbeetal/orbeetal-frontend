@@ -1,0 +1,196 @@
+/* ---------- Final CTA: double doors ---------- */
+.door-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  perspective: 1500px;
+  min-height: clamp(22rem, 18rem + 12vw, 28rem);
+  display: flex;
+  align-items: center;
+}
+.door-cta-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--cyan) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--cyan) 5%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse, #000 0%, transparent 75%);
+  pointer-events: none;
+}
+.door-cta-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 45% 60% at 50% 50%, color-mix(in srgb, var(--cyan) 13%, transparent), transparent 70%);
+  opacity: 0.6;
+  transition: opacity 1.5s ease;
+  pointer-events: none;
+}
+.door-cta.is-armed .door-cta-glow { opacity: 0; }
+.door-cta.is-armed.is-open .door-cta-glow { opacity: 1; }
+.door-cta-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  text-align: center;
+}
+.door-cta-subtitle { margin-inline: auto; }
+.door-cta-button {
+  position: relative;
+  overflow: hidden;
+}
+.door-cta-button::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 60%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: translateX(-160%) skewX(-25deg);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+.door-cta-button:hover::before { transform: translateX(220%) skewX(-25deg); }
+
+/* Doors */
+.door-cta-door {
+  position: absolute;
+  inset-block: 0;
+  z-index: 5;
+  width: 50.1%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #243449 0%, #182638 25%, #101a29 55%, #203145 100%);
+  backface-visibility: hidden;
+  pointer-events: none;
+  transition: transform 1.65s cubic-bezier(0.65, 0, 0.22, 1) 0.15s;
+}
+.door-cta-door--left {
+  left: 0;
+  transform-origin: left center;
+  border-right: 2px solid var(--cyan);
+  box-shadow: 5px 0 30px color-mix(in srgb, var(--cyan) 20%, transparent);
+}
+.door-cta-door--right {
+  right: 0;
+  transform-origin: right center;
+  border-left: 2px solid var(--cyan);
+  box-shadow: -5px 0 30px color-mix(in srgb, var(--cyan) 20%, transparent);
+}
+.door-cta-pattern {
+  position: absolute;
+  inset: 24px;
+  border: 1px solid rgba(80, 160, 190, 0.2);
+  clip-path: polygon(0 0, 85% 0, 100% 15%, 100% 100%, 15% 100%, 0 85%);
+  background: repeating-linear-gradient(135deg, transparent 0 40px, color-mix(in srgb, var(--cyan) 3%, transparent) 40px 41px);
+}
+.door-cta-door--right .door-cta-pattern { transform: scaleX(-1); }
+.door-cta-light {
+  position: absolute;
+  top: 18%;
+  width: 75%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  box-shadow: 0 0 15px var(--cyan);
+  opacity: 0.5;
+}
+.door-cta-door--left .door-cta-light { right: 0; }
+.door-cta-door--right .door-cta-light { left: 0; }
+.door-cta-hinge {
+  position: absolute;
+  inset-block: 28%;
+  width: 65px;
+  border: 1px solid color-mix(in srgb, var(--cyan) 15%, transparent);
+  background: linear-gradient(90deg, #182536, #22364a);
+}
+.door-cta-door--left .door-cta-hinge {
+  right: 25px;
+  clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 85%);
+}
+.door-cta-door--right .door-cta-hinge {
+  left: 25px;
+  clip-path: polygon(0 0, 100% 15%, 100% 85%, 0 100%);
+}
+
+/* Central lock carrying the spiral mark */
+.door-cta-lock {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 6;
+  display: grid;
+  width: 85px;
+  height: 85px;
+  place-items: center;
+  border: 1px solid var(--cyan);
+  border-radius: 50%;
+  background: #17283b;
+  box-shadow: 0 0 25px color-mix(in srgb, var(--cyan) 40%, transparent), inset 0 0 20px color-mix(in srgb, var(--cyan) 10%, transparent);
+  transform: translate(-50%, -50%);
+  transition: opacity 0.35s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+.door-cta-lock img {
+  width: 46px;
+  height: 46px;
+  animation: door-lock-spin 15s linear infinite;
+}
+@keyframes door-lock-spin {
+  to { transform: rotate(360deg); }
+}
+
+.door-cta-corner {
+  position: absolute;
+  z-index: 7;
+  width: 25px;
+  height: 25px;
+  border: 0 solid color-mix(in srgb, var(--cyan) 40%, transparent);
+  pointer-events: none;
+}
+.door-cta-corner--tl { top: 15px; left: 15px; border-width: 1px 0 0 1px; }
+.door-cta-corner--tr { top: 15px; right: 15px; border-width: 1px 1px 0 0; }
+.door-cta-corner--bl { bottom: 15px; left: 15px; border-width: 0 0 1px 1px; }
+.door-cta-corner--br { bottom: 15px; right: 15px; border-width: 0 1px 1px 0; }
+
+/* Closed: content waits behind the doors. Open: doors swing out, then content rises in turn. */
+.door-cta.is-armed .door-cta-title,
+.door-cta.is-armed .door-cta-subtitle,
+.door-cta.is-armed .door-cta-action {
+  opacity: 0;
+  transform: translateY(30px);
+}
+.door-cta.is-open .door-cta-door--left { transform: translateX(-102%) rotateY(-25deg); }
+.door-cta.is-open .door-cta-door--right { transform: translateX(102%) rotateY(25deg); }
+.door-cta.is-open .door-cta-lock {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.4);
+}
+.door-cta.is-armed.is-open .door-cta-title { animation: door-cta-reveal 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) 0.65s forwards; }
+.door-cta.is-armed.is-open .door-cta-subtitle { animation: door-cta-reveal 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) 0.85s forwards; }
+.door-cta.is-armed.is-open .door-cta-action { animation: door-cta-reveal 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) 1.05s forwards; }
+@keyframes door-cta-reveal {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .door-cta-pattern { inset: 15px; }
+  .door-cta-lock { width: 65px; height: 65px; }
+  .door-cta-lock img { width: 36px; height: 36px; }
+}
+@media (max-width: 480px) {
+  .door-cta-pattern { inset: 10px; }
+  .door-cta-hinge { width: 30px; }
+  .door-cta-lock { width: 55px; height: 55px; }
+  .door-cta-lock img { width: 30px; height: 30px; }
+  .door-cta-corner { width: 16px; height: 16px; }
+  /* Flat slide on phones; the 3D swing reads as a glitch on narrow screens. */
+  .door-cta.is-open .door-cta-door--left { transform: translateX(-103%); }
+  .door-cta.is-open .door-cta-door--right { transform: translateX(103%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .door-cta-door,
+  .door-cta-lock { display: none; }
+  .door-cta-lock img { animation: none; }
+}

@@ -1,4 +1,4 @@
-import Header from "@/components/banner/Header";
+import SiteHeader from "@/components/layouts/SiteHeader";
 import PageHero from "@/components/layouts/PageHero";
 import AboutStory from "@/components/about/AboutStory";
 import BoardOfDirectors from "@/components/team/BoardOfDirectors";
@@ -13,7 +13,7 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <main>
-      <Header />
+      <SiteHeader />
       <PageHero
         eyebrow="About Us"
         title="One of the Fastest Ways to"

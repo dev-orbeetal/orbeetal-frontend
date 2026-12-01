@@ -1,0 +1,37 @@
+/* Page frame: sections, containers, skip link. */
+
+.section {
+  position: relative;
+  padding-block: var(--space-section);
+}
+
+.section-stack {
+  margin-top: var(--space-stack);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 100;
+  border-radius: 9999px;
+  background: var(--brand-accent);
+  color: var(--on-cta);
+  padding: 0.65rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+.page-container {
+  width: 100%;
+  padding-inline: var(--page-padding);
+}
+
+.content-container {
+  width: min(100%, var(--content-max));
+  margin-inline: auto;
+  min-width: 0;
+}

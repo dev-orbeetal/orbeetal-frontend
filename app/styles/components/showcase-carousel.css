@@ -1,0 +1,384 @@
+/* Showcase carousel and client logo carousel. */
+
+.showcase-section {
+  --showcase-center: var(--surface);
+  --showcase-center-hover: var(--surface-soft);
+  --showcase-adjacent: color-mix(in srgb, var(--surface) 55%, var(--surface-muted));
+  --showcase-far: var(--surface-muted);
+  --showcase-border: var(--line);
+  --showcase-ink: var(--ink-900);
+  --showcase-muted: var(--ink-500);
+  --showcase-arrow-bg: var(--surface);
+  --showcase-arrow-fg: var(--cyan);
+  --showcase-arrow-hover: var(--cyan);
+  --showcase-progress: var(--cyan);
+  --showcase-media-bg: var(--surface-muted);
+  --showcase-glow: 0 0 0 1px color-mix(in srgb, var(--cyan) 22%, transparent), 0 20px 48px color-mix(in srgb, var(--cyan) 16%, transparent);
+}
+
+.showcase-carousel {
+  --showcase-card: min(20.5rem, calc(100% - 0.5rem));
+  --showcase-gap: 1rem;
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
+  grid-template-rows: minmax(0, auto) auto;
+  column-gap: 0.15rem;
+  align-items: center;
+  position: relative;
+  outline: none;
+  color: var(--showcase-ink);
+  overflow-x: clip;
+}
+@media (min-width: 768px) {
+  .showcase-carousel {
+    --showcase-card: min(22rem, 46vw);
+    --showcase-gap: 1.15rem;
+    grid-template-columns: 3rem minmax(0, 1fr) 3rem;
+    column-gap: 0.35rem;
+  }
+}
+@media (min-width: 1024px) {
+  .showcase-carousel {
+    --showcase-card: min(24rem, 32vw);
+    --showcase-gap: 1.25rem;
+  }
+}
+.showcase-carousel--wide {
+  --showcase-card: min(24rem, calc(100% - 0.5rem));
+}
+@media (min-width: 768px) {
+  .showcase-carousel--wide {
+    --showcase-card: min(30rem, 62vw);
+  }
+}
+@media (min-width: 1024px) {
+  .showcase-carousel--wide {
+    --showcase-card: min(36rem, 46vw);
+  }
+}
+.showcase-carousel--compact {
+  --showcase-card: min(11.5rem, calc(100% - 0.5rem));
+}
+@media (min-width: 768px) {
+  .showcase-carousel--compact {
+    --showcase-card: min(14rem, 28vw);
+  }
+}
+@media (min-width: 1024px) {
+  .showcase-carousel--compact {
+    --showcase-card: min(15.5rem, 18vw);
+  }
+}
+.showcase-carousel--solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+.showcase-carousel--solo .showcase-carousel-viewport {
+  grid-column: 1;
+}
+.showcase-carousel-viewport {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  padding-block: 0.7rem 0.35rem;
+}
+/* Phones: the cards get the full width and the arrows sit beside the progress
+   marks underneath, instead of squeezing the cards and overlapping them. */
+@media (max-width: 767.98px) {
+  .showcase-carousel .showcase-carousel-viewport {
+    grid-column: 1 / -1;
+    touch-action: pan-y;
+  }
+  .showcase-carousel .showcase-carousel-arrow {
+    grid-row: 2;
+    align-self: center;
+  }
+  .showcase-carousel .showcase-carousel-progress {
+    grid-column: 2;
+  }
+}
+.showcase-carousel--compact .showcase-carousel-viewport {
+  min-height: 0;
+}
+/* Side cards are cut by the viewport; fade the edges so the cut reads as
+   intentional. Only from tablet up, where the center card never reaches it. */
+@media (min-width: 768px) {
+  .showcase-carousel:not(.showcase-carousel--solo) .showcase-carousel-viewport {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4.5rem, #000 calc(100% - 4.5rem), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 4.5rem, #000 calc(100% - 4.5rem), transparent 100%);
+  }
+}
+.showcase-carousel-slide {
+  position: absolute;
+  bottom: 0;
+  top: auto;
+  height: auto;
+  left: 50%;
+  width: var(--showcase-card);
+  margin-left: calc(var(--showcase-card) / -2);
+  transform-origin: center bottom;
+}
+.showcase-carousel-arrow {
+  grid-row: 1;
+  display: inline-flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid var(--showcase-border);
+  background: var(--showcase-arrow-bg);
+  color: var(--showcase-arrow-fg);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  z-index: 20;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-base) ease;
+}
+.showcase-carousel-arrow:active {
+  transform: scale(0.95);
+}
+.showcase-carousel-arrow:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+@media (min-width: 768px) {
+  .showcase-carousel-arrow {
+    height: 3rem;
+    width: 3rem;
+  }
+}
+.showcase-carousel-arrow--prev {
+  grid-column: 1;
+  justify-self: start;
+}
+.showcase-carousel-arrow--next {
+  grid-column: 3;
+  justify-self: end;
+}
+.showcase-carousel-arrow:hover {
+  background: var(--showcase-arrow-hover);
+  border-color: var(--showcase-arrow-hover);
+  color: var(--background);
+  box-shadow: var(--glow-accent);
+  transform: translateY(-1px);
+}
+.showcase-carousel-progress {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.showcase-carousel-mark {
+  position: relative;
+  height: 0.5rem;
+  width: 0.5rem;
+  border: 0;
+  padding: 0;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--showcase-border) 80%, var(--showcase-ink));
+  opacity: 0.55;
+  cursor: pointer;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease,
+    opacity 0.3s ease;
+}
+/* Invisible 24px hit area around each small dot. */
+.showcase-carousel-mark::before {
+  content: "";
+  position: absolute;
+  inset: -0.5rem;
+}
+.showcase-carousel-mark.is-active {
+  transform: scaleX(3.7);
+  transform-origin: center;
+  background: var(--showcase-progress);
+  opacity: 1;
+}
+.showcase-carousel-card {
+  display: flex;
+  isolation: isolate;
+  height: auto;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--showcase-border);
+  background: var(--showcase-far);
+  color: var(--showcase-ink);
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--dur-base) ease, box-shadow var(--dur-base) ease,
+    border-color var(--dur-base) ease;
+}
+a.showcase-carousel-card {
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+a.showcase-carousel-card:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+.showcase-carousel-slide.is-adjacent .showcase-carousel-card {
+  background: var(--showcase-adjacent);
+}
+.showcase-carousel-slide.is-center .showcase-carousel-card {
+  background: var(--showcase-center);
+  box-shadow: var(--showcase-glow);
+}
+.showcase-carousel-slide.is-center:hover .showcase-carousel-card {
+  background: var(--showcase-center-hover);
+  border-color: color-mix(in srgb, var(--cyan) 45%, var(--showcase-border));
+  box-shadow: var(--showcase-glow), 0 0 0 1px color-mix(in srgb, var(--cyan) 20%, transparent);
+}
+.showcase-carousel-card :where(h3) {
+  color: var(--showcase-ink);
+}
+.showcase-carousel-card :where(p, li) {
+  color: var(--showcase-muted);
+}
+.showcase-media {
+  position: relative;
+  margin: 12px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--showcase-media-bg);
+}
+.showcase-media img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.showcase-carousel-slide.is-center:hover .showcase-media img {
+  transform: scale(1.04);
+}
+.showcase-media--cover {
+  aspect-ratio: 16 / 9;
+}
+.showcase-media--avatar {
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  height: 6.5rem;
+  width: 6.5rem;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 9999px;
+}
+.showcase-media--inline {
+  height: 3.25rem;
+  width: 3.25rem;
+  margin: 0;
+}
+.showcase-media--logo {
+  height: 4.5rem;
+  width: 4.5rem;
+  margin-inline: auto;
+  border-radius: 16px;
+}
+
+/* Client row: only the circular mark travels. The name appears on hover. */
+.showcase-carousel.client-carousel {
+  --showcase-card: 6.25rem;
+  --showcase-gap: 1.35rem;
+}
+@media (min-width: 768px) {
+  .showcase-carousel.client-carousel {
+    --showcase-card: 6.25rem;
+    --showcase-gap: 1.6rem;
+  }
+}
+@media (min-width: 1024px) {
+  .showcase-carousel.client-carousel {
+    --showcase-card: 6.25rem;
+    --showcase-gap: 1.85rem;
+  }
+}
+.client-carousel .showcase-carousel-viewport {
+  padding-bottom: 2.65rem;
+}
+.client-carousel .showcase-carousel-slide {
+  bottom: 2.65rem;
+}
+.showcase-section .client-heading {
+  max-width: none;
+}
+.showcase-section .client-heading .section-title {
+  white-space: nowrap;
+  font-size: clamp(0.95rem, 3.9vw, 2.75rem);
+}
+
+.client-carousel .showcase-carousel-slide .client-logo,
+.client-carousel .showcase-carousel-slide.is-adjacent .client-logo,
+.client-carousel .showcase-carousel-slide.is-center .client-logo,
+.client-carousel .showcase-carousel-slide.is-center:hover .client-logo {
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  margin-inline: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+}
+.client-logo-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: #f4f7fb;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--cyan) 28%, transparent);
+  color: var(--on-primary);
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+.client-logo-name {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 0.45rem);
+  left: 50%;
+  max-width: 11rem;
+  overflow: hidden;
+  padding: 0.28rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--cyan) 35%, transparent);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-800);
+  font-size: 0.75rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  translate: -50% 4px;
+  transition: opacity 0.2s ease, translate 0.2s ease;
+}
+.client-logo:hover .client-logo-name,
+.client-logo:focus-visible .client-logo-name {
+  opacity: 1;
+  translate: -50% 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase-carousel-slide.is-center:hover .showcase-media img {
+    transform: none;
+  }
+  .showcase-carousel-mark,
+  .showcase-carousel-arrow,
+  .showcase-media img {
+    transition: none;
+  }
+  .showcase-carousel-arrow:hover {
+    transform: none;
+  }
+}
