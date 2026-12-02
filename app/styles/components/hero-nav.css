@@ -20,6 +20,7 @@
   min-width: 0;
   gap: 4px;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
 }
 .hero-service-list::-webkit-scrollbar {

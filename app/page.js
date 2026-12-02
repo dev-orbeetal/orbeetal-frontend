@@ -29,9 +29,9 @@ export default function Home() {
         </SectionShell>
       </div>
       <AboutSection surface={pageSurface(3)} />
-      <WhyChooseUs surface={pageSurface(4)} />
-      <WhatWeDo surface={pageSurface(5)} />
-      <ExpertiseSection surface={pageSurface(6)} />
+      <ExpertiseSection surface={pageSurface(4)} />
+      <WhyChooseUs surface={pageSurface(5)} />
+      <WhatWeDo surface={pageSurface(6)} />
       <ProductSection surface={pageSurface(7)} />
       <PortfolioPreview surface={pageSurface(8)} />
       <TestimonialsSection surface={pageSurface(9)} />

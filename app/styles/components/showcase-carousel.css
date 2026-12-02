@@ -342,6 +342,26 @@ a.showcase-carousel-card:focus-visible {
   font-size: 1.25rem;
   font-weight: 750;
 }
+@media (max-width: 767.98px) {
+  .showcase-carousel.client-carousel {
+    --showcase-card: 3.125rem;
+    --showcase-gap: 0.7rem;
+  }
+  .client-carousel .showcase-carousel-slide .client-logo,
+  .client-carousel .showcase-carousel-slide.is-adjacent .client-logo,
+  .client-carousel .showcase-carousel-slide.is-center .client-logo,
+  .client-carousel .showcase-carousel-slide.is-center:hover .client-logo,
+  .client-carousel .client-logo-mark {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .client-carousel .client-logo-mark {
+    font-size: 0.7rem;
+  }
+  .client-carousel .client-logo-mark img {
+    padding: 0.3rem;
+  }
+}
 .client-logo-name {
   position: absolute;
   z-index: 2;

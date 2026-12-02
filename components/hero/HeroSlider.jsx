@@ -151,7 +151,12 @@ export default function HeroSlider({ surface = "bg-sage" }) {
 
   useEffect(() => {
     const active = sectionRef.current?.querySelector(".hero-service-item.is-active");
-    active?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", inline: "center", block: "nearest" });
+    const list = active?.closest(".hero-service-list");
+    if (!active || !list) return;
+    // Scroll only the icon row. scrollIntoView also scrolls the page, and on
+    // narrow phones that shifts the hero copy off the left edge.
+    const left = active.offsetLeft - (list.clientWidth - active.offsetWidth) / 2;
+    list.scrollTo({ left: Math.max(0, left), behavior: reduceMotion ? "auto" : "smooth" });
   }, [current, reduceMotion]);
 
   const slide = slides[current] || {
