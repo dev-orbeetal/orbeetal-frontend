@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { FaLinkedin, FaFacebook } from "react-icons/fa";
-import { FiPhone, FiMail, FiArrowUpRight } from "react-icons/fi";
-import { FaWhatsapp } from "react-icons/fa";
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
+import { FacebookIcon, LinkedInIcon, WhatsAppIcon } from "@/components/brand/BrandIcons";
 import BasisBadge from "./BasisBadge";
 import BrandLogo from "@/components/brand/BrandLogo";
 import { FOOTER_NAV, LEGAL_NAV, SITE } from "@/lib/site";
@@ -11,8 +10,8 @@ import { useSiteBrand } from "@/hooks/useSiteBrand";
 import SectionShell from "@/components/layouts/SectionShell";
 
 const socialLinks = [
-  { icon: <FaLinkedin size={20} />, href: SITE.linkedin, label: "Orbeetal on LinkedIn" },
-  { icon: <FaFacebook size={20} />, href: SITE.facebook, label: "Orbeetal on Facebook" },
+  { icon: <LinkedInIcon size={20} />, href: SITE.linkedin, label: "Orbeetal on LinkedIn" },
+  { icon: <FacebookIcon size={20} />, href: SITE.facebook, label: "Orbeetal on Facebook" },
 ];
 
 export default function Footer() {
@@ -84,13 +83,13 @@ export default function Footer() {
             <h5 className="mb-5 text-lg font-bold text-white">Contact</h5>
             <ul className="space-y-3">
               <li className="flex items-center gap-2.5">
-                <FiPhone className="text-accent" />
+                <Phone size={18} className="text-accent" aria-hidden />
                 <a href={`tel:${phoneTel}`} className="transition hover:text-accent">
                   {phone}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <FaWhatsapp className="text-accent" />
+                <WhatsAppIcon size={18} className="text-accent" />
                 <a
                   href={whatsapp}
                   target="_blank"
@@ -101,7 +100,7 @@ export default function Footer() {
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <FiMail className="text-accent" />
+                <Mail size={18} className="text-accent" aria-hidden />
                 <a href={`mailto:${email}`} className="transition hover:text-accent">
                   {email}
                 </a>
@@ -109,7 +108,7 @@ export default function Footer() {
             </ul>
             <Link href="/contact" className="btn btn-primary btn-sm mt-6">
               Start a Project
-              <FiArrowUpRight size={16} className="btn-icon" />
+              <ArrowUpRight size={16} className="btn-icon" aria-hidden />
             </Link>
           </div>
         </div>

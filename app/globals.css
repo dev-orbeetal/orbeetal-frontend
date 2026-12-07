@@ -25,6 +25,7 @@
 @import "./styles/typography-accents.css";
 @import "./styles/sections/board.css";
 @import "./styles/sections/why.css";
+@import "./styles/sections/albums.css";
 @import "./styles/sections/expertise.css";
 @import "./styles/components/brand-loader.css";
 @import "./styles/sections/final-cta.css";

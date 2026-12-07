@@ -66,7 +66,7 @@ export default function AdminLoginForm() {
             Staff access only. Sign in to manage website content.
           </p>
 
-          <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
+          <form method="post" className="mt-6 space-y-4" onSubmit={handleSubmit}>
             <label className="block">
               <span className="mb-1.5 block text-sm font-semibold text-ink-700">
                 Username

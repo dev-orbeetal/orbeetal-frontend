@@ -217,7 +217,7 @@ export default function ServiceOrbit({
   const features = (service?.features || []).slice(0, 4);
 
   return (
-    <div className="expertise-layout">
+    <div className="expertise-layout" data-slide-index={index}>
       <div className="expertise-lead">
         <div className="orbit-block">
         <div className="orbit-stage">

@@ -8,7 +8,7 @@ export default function HeroBanner({
   afterSlider = null,
 }) {
   return (
-    <div className="w-full max-w-full overflow-x-hidden">
+    <div className="w-full max-w-full overflow-x-clip">
       <SiteHeader />
       <HeroSlider surface={heroSurface} />
       {afterSlider}

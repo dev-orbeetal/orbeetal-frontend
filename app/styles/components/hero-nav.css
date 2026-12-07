@@ -1,3 +1,33 @@
+.hero-fit {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding-top: 5.25rem;
+  padding-bottom: 0.85rem;
+}
+.hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-scene {
+  height: min(550px, 58vw);
+  min-height: 220px;
+}
+@media (min-width: 1024px) {
+  .hero-fit {
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding-top: 6.25rem;
+    padding-bottom: 1.25rem;
+  }
+}
+@media (max-height: 760px) {
+  .hero-pin .hero-title {
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+  }
+  .hero-pin .hero-actions {
+    margin-top: 1rem;
+  }
+}
+
 /* Hero service navigation and hero CTA row. */
 
 .hero-service-nav {

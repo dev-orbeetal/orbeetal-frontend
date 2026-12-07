@@ -63,7 +63,7 @@ export default function RootLayout({ children }) {
       </head>
       <Providers>
         <body
-          className={`${scienceGothic.variable} ${jetbrainsMono.variable} antialiased min-h-screen overflow-x-hidden w-full max-w-full`}
+          className={`${scienceGothic.variable} ${jetbrainsMono.variable} antialiased min-h-screen overflow-x-clip w-full max-w-full`}
         >
           <SiteSplash />
           <MotionGovernor />

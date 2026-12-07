@@ -17,7 +17,6 @@ import SectionShell from "@/components/layouts/SectionShell";
 import { useInView } from "@/hooks/useInView";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { usePageVisible } from "@/hooks/usePageVisible";
-
 const SLIDE_DURATION = 5500;
 const INTERACT_RESUME = 4000;
 const SERVICE_LABEL = {
@@ -100,7 +99,7 @@ export default function HeroSlider({ surface = "bg-sage" }) {
   const sectionRef = useRef(null);
   const compact = useMediaQuery("(max-width: 767px)");
   const pageHidden = !usePageVisible();
-  const [observeSection, onscreen] = useInView({ threshold: 0.25, ref: sectionRef });
+  const [observeSection, onscreen] = useInView({ threshold: 0, ref: sectionRef });
   const offscreen = !onscreen;
   const primed = useRef(false);
   const count = slides.length;
@@ -115,8 +114,9 @@ export default function HeroSlider({ surface = "bg-sage" }) {
   const goTo = useCallback(
     (index, dir, fromUser = false) => {
       if (!count) return;
+      const next = (index + count) % count;
       setDirection(dir);
-      setCurrent((index + count) % count);
+      setCurrent(next);
       if (fromUser) markInteract();
     },
     [count, markInteract]
@@ -196,11 +196,12 @@ export default function HeroSlider({ surface = "bg-sage" }) {
   return (
     <section
       ref={observeSection}
-      className={`relative overflow-hidden ${surface}`}
+      className={`hero-pin relative min-h-dvh overflow-hidden ${surface}`}
       onKeyDown={onKeyDown}
       tabIndex={0}
       aria-roledescription="carousel"
       aria-label="Featured services"
+      data-slide-index={current}
     >
       <HeroCircuit paused={pageHidden || offscreen} reduce={Boolean(reduceMotion)} />
       <div
@@ -220,7 +221,7 @@ export default function HeroSlider({ surface = "bg-sage" }) {
           : slide.headline}
       </p>
 
-      <SectionShell className="relative grid min-h-[36rem] grid-cols-1 items-center gap-8 pb-12 pt-28 sm:gap-10 sm:pb-14 sm:pt-32 lg:min-h-[40rem] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10 lg:pb-16 lg:pt-36">
+      <SectionShell className="hero-fit relative grid h-full min-h-0 grid-cols-1 items-center gap-3 sm:gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8">
         <div className="min-w-0">
           <AnimatePresence mode="wait" custom={direction} initial={false}>
             <motion.div
@@ -273,7 +274,7 @@ export default function HeroSlider({ surface = "bg-sage" }) {
           </AnimatePresence>
         </div>
 
-        <div className="relative mx-auto w-full min-w-0 max-w-xl lg:row-span-2 lg:mt-0 lg:max-w-none">
+        <div className="hero-visual relative mx-auto h-full min-h-0 w-full max-w-xl lg:row-span-2 lg:mt-0 lg:max-w-none">
           <HeroVisual
             theme={theme}
             direction={direction}

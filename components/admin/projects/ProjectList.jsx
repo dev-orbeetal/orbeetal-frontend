@@ -10,6 +10,7 @@ import {
   useUpdateProjectMutation,
 } from "@/redux/features/cms/projectsApi";
 import { fieldErrors, formErrorMessage } from "../form";
+import AdminThumb from "../AdminThumb";
 import ConfirmDialog from "../ConfirmDialog";
 import ErrorPopup from "../ErrorPopup";
 import StatusBadge from "../StatusBadge";
@@ -172,14 +173,7 @@ export default function ProjectList() {
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <span className="relative h-12 w-16 shrink-0 overflow-hidden rounded-lg bg-surface-muted">
-                        {project.image_url ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src={project.image_url}
-                            alt=""
-                            className="h-full w-full object-cover"
-                          />
-                        ) : null}
+                        <AdminThumb src={project.image_url} />
                       </span>
                       <span>
                         <span className="block font-semibold text-ink-900">{project.name}</span>

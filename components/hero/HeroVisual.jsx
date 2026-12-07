@@ -11,6 +11,7 @@ export default function HeroVisual({ theme, direction, compact, slideKey }) {
   return (
     <AnimatePresence mode="wait" custom={direction} initial={false}>
       <motion.div
+        className="h-full w-full"
         key={slideKey}
         custom={direction}
         variants={variants}

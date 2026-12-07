@@ -55,15 +55,6 @@
   box-shadow: var(--shadow-accent);
   translate: 0 -3px;
 }
-.why-panel:hover,
-.why-panel:focus-visible {
-  border-color: color-mix(in srgb, var(--cyan) 55%, white);
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--cyan) 70%, white),
-    0 0 28px color-mix(in srgb, var(--cyan) 62%, transparent),
-    0 0 46px color-mix(in srgb, #a3e635 32%, transparent);
-  translate: 0 -3px;
-}
 .why-panel:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
@@ -76,32 +67,10 @@
   border-radius: 0.85rem;
   aspect-ratio: 480 / 180;
 }
-.why-scene-frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, #d7fbff 75%, var(--cyan)),
-    inset 0 0 28px color-mix(in srgb, var(--cyan) 70%, transparent),
-    inset 0 0 8px color-mix(in srgb, #a3e635 45%, transparent);
-  transition: opacity 0.25s ease;
-}
 .why-scene-art {
   display: block;
   width: 100%;
   height: 100%;
-  transition: filter 0.25s ease;
-}
-.why-panel:hover .why-scene-art,
-.why-panel:focus-visible .why-scene-art {
-  filter: brightness(1.55) saturate(1.35);
-}
-.why-panel:hover .why-scene-frame::after,
-.why-panel:focus-visible .why-scene-frame::after {
-  opacity: 1;
 }
 .why-panel-copy {
   display: flex;
@@ -130,10 +99,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .why-panel,
-  .why-scene-art,
-  .why-scene-frame::after { transition: none; }
-  .why-panel:hover,
-  .why-panel:focus-visible,
+  .why-panel { transition: none; }
   .why-panel.is-active { translate: none; }
 }

@@ -8,6 +8,7 @@ import {
   useGetAdminClientsQuery,
   useUpdateClientMutation,
 } from "@/redux/features/cms/clientsApi";
+import AdminThumb from "../AdminThumb";
 import ConfirmDialog from "../ConfirmDialog";
 import StatusBadge from "../StatusBadge";
 import AdminTable from "../AdminTable";
@@ -86,14 +87,7 @@ export default function ClientList() {
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-surface-muted">
-                        {item.logo_url ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src={item.logo_url}
-                            alt=""
-                            className="h-full w-full object-contain p-1"
-                          />
-                        ) : null}
+                        <AdminThumb src={item.logo_url} fit="contain" className="object-contain p-1" />
                       </span>
                       <span>
                         <span className="block font-semibold text-ink-900">{item.name}</span>

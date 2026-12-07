@@ -2,7 +2,7 @@
 
 import { Loader2 } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
-import DragRail from "@/components/ui/DragRail";
+import ShowcaseCarousel from "@/components/ui/ShowcaseCarousel";
 import FeatureTile, { projectKicker } from "@/components/ui/FeatureTile";
 import { projectImages } from "@/lib/projectImages";
 import { useGetPublishedProjectsQuery } from "@/redux/features/cms/projectsApi";
@@ -42,14 +42,13 @@ export default function PortfolioPreview({ surface = "bg-cream" }) {
         )}
 
         {projects.length > 0 && (
-          <DragRail
+          <ShowcaseCarousel
             className="section-stack"
             items={projects}
             getKey={(item) => item.id}
             label="projects"
-            size="feature"
-            autoplay
-            renderItem={(project, index) => {
+            renderItem={(project, { active }) => {
+              const index = projects.indexOf(project);
               const title = project.title || project.name;
               return (
                 <FeatureTile
@@ -59,7 +58,7 @@ export default function PortfolioPreview({ surface = "bg-cream" }) {
                   kicker={projectKicker(project)}
                   description={project.subtitle}
                   features={project.features}
-                  href={project.link || "/portfolio"}
+                  href={active ? project.link || "/portfolio" : undefined}
                   external={Boolean(project.link)}
                   priority={index === 0}
                 />

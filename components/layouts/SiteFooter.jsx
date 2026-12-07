@@ -1,7 +1,9 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import Footer from "./Footer";
+
+const Footer = dynamic(() => import("./Footer"));
 
 export default function SiteFooter() {
   const pathname = usePathname();

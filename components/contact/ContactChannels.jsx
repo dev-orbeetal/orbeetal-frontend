@@ -1,7 +1,7 @@
 "use client";
 
-import { FaFacebook, FaLinkedin, FaWhatsapp } from "react-icons/fa";
-import { FiMail } from "react-icons/fi";
+import { Mail } from "lucide-react";
+import { FacebookIcon, LinkedInIcon, WhatsAppIcon } from "@/components/brand/BrandIcons";
 import { SITE } from "@/lib/site";
 import { useSiteBrand } from "@/hooks/useSiteBrand";
 import { CardWatermark } from "@/components/illustrations";
@@ -13,25 +13,25 @@ export default function ContactChannels() {
       label: "Email",
       value: email,
       href: `mailto:${email}`,
-      icon: FiMail,
+      icon: Mail,
     },
     {
       label: "WhatsApp",
       value: phone,
       href: whatsapp,
-      icon: FaWhatsapp,
+      icon: WhatsAppIcon,
     },
     {
       label: "Facebook",
       value: "facebook.com/Orbeetal",
       href: SITE.facebook,
-      icon: FaFacebook,
+      icon: FacebookIcon,
     },
     {
       label: "LinkedIn",
       value: "linkedin.com/company/orbeetal",
       href: SITE.linkedin,
-      icon: FaLinkedin,
+      icon: LinkedInIcon,
     },
   ];
 

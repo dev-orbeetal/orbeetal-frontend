@@ -11,13 +11,14 @@ import BoardOfDirectors from "@/components/team/BoardOfDirectors";
 import WhatWeDo from "@/components/homepage/WhatWeDo";
 import WhyChooseUs from "@/components/homepage/WhyChooseUs";
 import TestimonialsSection from "@/components/testimonials/TestimonialsSection";
+import BeyondCode from "@/components/homepage/BeyondCode";
 import BasisBadge from "@/components/layouts/BasisBadge";
 import SectionShell from "@/components/layouts/SectionShell";
 import { pageSurface } from "@/lib/surfaces";
 
 export default function Home() {
   return (
-    <main className="w-full max-w-full overflow-x-hidden">
+    <main className="w-full max-w-full overflow-x-clip">
       <HeroBanner
         heroSurface={pageSurface(0)}
         statsSurface={pageSurface(2)}
@@ -35,10 +36,11 @@ export default function Home() {
       <ProductSection surface={pageSurface(7)} />
       <PortfolioPreview surface={pageSurface(8)} />
       <TestimonialsSection surface={pageSurface(9)} />
-      <DepartmentPreview surface={pageSurface(10)} />
-      <BoardOfDirectors surface={pageSurface(11)} />
-      <FinalCta surface={pageSurface(12)} />
-      <ContactSection surface={pageSurface(13)} />
+      <BeyondCode surface={pageSurface(10)} />
+      <DepartmentPreview surface={pageSurface(11)} />
+      <BoardOfDirectors surface={pageSurface(12)} />
+      <FinalCta surface={pageSurface(13)} />
+      <ContactSection surface={pageSurface(14)} />
     </main>
   );
 }

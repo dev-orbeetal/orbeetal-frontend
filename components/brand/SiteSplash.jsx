@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import BrandLoader from "@/components/brand/BrandLoader";
 import { splashSeen } from "@/lib/motionTier";
 
@@ -15,10 +16,12 @@ const MIN_VISIBLE_MS = 350;
 const FADE_MS = 650;
 
 export default function SiteSplash() {
+  const pathname = usePathname();
+  const isAdmin = pathname?.startsWith("/admin");
   const [state, setState] = useState("shown");
 
   useEffect(() => {
-    if (splashSeen()) {
+    if (isAdmin || splashSeen()) {
       setState("gone");
       return undefined;
     }
@@ -31,9 +34,9 @@ export default function SiteSplash() {
       window.clearTimeout(leaveTimer);
       window.clearTimeout(fadeTimer);
     };
-  }, []);
+  }, [isAdmin]);
 
-  if (state === "gone") return null;
+  if (isAdmin || state === "gone") return null;
 
   return (
     <div className={`site-splash${state === "leaving" ? " is-leaving" : ""}`}>

@@ -7,6 +7,7 @@ import {
   useGetAdminMediaQuery,
 } from "@/redux/features/cms/mediaApi";
 import { IMAGE_ACCEPT, fieldErrors, formErrorMessage, validateImageFile } from "../form";
+import AdminThumb from "../AdminThumb";
 
 export default function MediaPicker({ open, onClose, onSelect }) {
   const { data: items = [], error, isLoading, refetch } = useGetAdminMediaQuery(undefined, {
@@ -122,11 +123,8 @@ export default function MediaPicker({ open, onClose, onSelect }) {
                   }}
                   className="overflow-hidden rounded-xl border border-line bg-surface-muted text-left hover:border-primary/40"
                 >
-                  <span className="block aspect-square bg-pale">
-                    {item.url ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={item.url} alt="" className="h-full w-full object-contain p-2" />
-                    ) : null}
+                  <span className="relative block aspect-square bg-pale">
+                    <AdminThumb src={item.url} fit="contain" className="object-contain p-2" />
                   </span>
                   <span className="block truncate px-2 py-1.5 text-xs font-semibold text-ink-700">
                     {item.name}

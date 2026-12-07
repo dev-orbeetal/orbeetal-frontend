@@ -94,6 +94,7 @@ export const apiSlice = createApi({
     "Product",
     "Department",
     "Client",
+    "Album",
     "Homepage",
     "Media",
     "Inquiry",

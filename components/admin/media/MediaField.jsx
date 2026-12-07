@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Images, Upload } from "lucide-react";
 import { IMAGE_ACCEPT, validateImageFile } from "../form";
+import AdminThumb from "../AdminThumb";
 import MediaPicker from "./MediaPicker";
 
 export default function MediaField({
@@ -34,8 +35,7 @@ export default function MediaField({
     <div className="space-y-3">
       {label ? <p className="text-sm font-bold text-ink-900">{label}</p> : null}
       {preview ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={preview} alt="" className={previewClassName} />
+        <AdminThumb src={preview} preview className={previewClassName} />
       ) : (
         <p className="text-sm text-ink-400">{emptyLabel}</p>
       )}

@@ -59,12 +59,7 @@ function AdminError() {
 function AdminAuthGate({ children }) {
   const router = useRouter();
   const pathname = usePathname();
-  const [ready, setReady] = useState(false);
   const { data, error, isLoading } = useGetMeQuery();
-
-  useEffect(() => {
-    setReady(true);
-  }, []);
 
   const unauthenticated =
     error?.status === 401 ||
@@ -79,7 +74,7 @@ function AdminAuthGate({ children }) {
     }
   }, [unauthenticated, pathname, router]);
 
-  if (!ready || isLoading) return <AdminSplash />;
+  if (isLoading) return <AdminSplash />;
   if (unauthenticated) return <AdminSplash label="Redirecting to sign in…" />;
   if (forbidden) return <AdminForbidden />;
   if (error) return <AdminError />;

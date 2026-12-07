@@ -176,7 +176,7 @@ export default function ProjectModal({ project, onClose }) {
                 <div className="flex items-center justify-center bg-surface-muted p-5 sm:p-8">
                   <div className="relative h-56 w-full overflow-hidden rounded-[1.25rem] border border-line bg-cream md:h-72 lg:h-80">
                     <Image
-                      src={project.image || "/images/web.png"}
+                      src={project.image || "/images/web.jpg"}
                       alt={`${project.title} mockup`}
                       fill
                       sizes="(max-width: 768px) 100vw, 500px"

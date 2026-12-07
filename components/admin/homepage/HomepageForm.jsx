@@ -7,6 +7,7 @@ import {
   useUpdateHomepageMutation,
 } from "@/redux/features/cms/homepageApi";
 import { useGetAdminClientsQuery } from "@/redux/features/cms/clientsApi";
+import AdminThumb from "../AdminThumb";
 import {
   ADMIN_INPUT,
   fieldErrors,
@@ -687,7 +688,7 @@ export default function HomepageForm() {
                     updateList("expertise_items", index, "icon", event.target.value)
                   }
                   className={ADMIN_INPUT}
-                  placeholder="Icon path, e.g. /images/ai.png"
+                  placeholder="Icon path, e.g. /images/ai.jpg"
                 />
                 {values.expertise_items.length > 1 && (
                   <button
@@ -755,13 +756,11 @@ export default function HomepageForm() {
                         }
                       />
                       <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-line bg-pale">
-                        {client.logo_url ? (
-                          <img
-                            src={client.logo_url}
-                            alt=""
-                            className="h-full w-full object-contain p-0.5"
-                          />
-                        ) : null}
+                        <AdminThumb
+                          src={client.logo_url}
+                          fit="contain"
+                          className="object-contain p-0.5"
+                        />
                       </span>
                       <span className="min-w-0">
                         <span className="block truncate text-sm font-semibold text-ink-900">

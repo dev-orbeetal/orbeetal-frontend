@@ -11,6 +11,7 @@ import {
 import ConfirmDialog from "../ConfirmDialog";
 import { IMAGE_ACCEPT, fieldErrors, formErrorMessage, validateImageFile } from "../form";
 import AdminTable from "../AdminTable";
+import AdminThumb from "../AdminThumb";
 
 function formatDate(value) {
   if (!value) return "";
@@ -190,10 +191,7 @@ export default function MediaList() {
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <span className="relative h-14 w-20 shrink-0 overflow-hidden rounded-lg bg-surface-muted">
-                        {item.url ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={item.url} alt="" className="h-full w-full object-contain p-1" />
-                        ) : null}
+                        <AdminThumb src={item.url} fit="contain" className="object-contain p-1" />
                       </span>
                       <span>
                         <span className="block font-semibold text-ink-900">{item.name}</span>

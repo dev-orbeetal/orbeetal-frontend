@@ -29,7 +29,7 @@ export default function ProjectGrid({ projects, onOpen, isDisabled }) {
         {projects.map((p, index) => (
           <FeatureTile
             key={p.id}
-            image={p.image || "/images/web.png"}
+            image={p.image || "/images/web.jpg"}
             title={p.title}
             badge={String(index + 1).padStart(2, "0")}
             kicker={projectKicker(p)}

@@ -5,6 +5,7 @@ import { Loader2, Plus } from "lucide-react";
 import { useGetDashboardQuery } from "@/redux/features/admin/dashboardApi";
 import { DASHBOARD_FEATURED, DASHBOARD_METRICS } from "@/components/admin/nav";
 import DownloadPortfolioButton from "@/components/admin/DownloadPortfolioButton";
+import AdminThumb from "@/components/admin/AdminThumb";
 import AdminTable from "@/components/admin/AdminTable";
 import StatusBadge from "@/components/admin/StatusBadge";
 
@@ -122,14 +123,7 @@ export default function AdminDashboardPage() {
                     <tr key={project.id} className="border-b border-line last:border-0">
                       <td className="px-4 py-3">
                         <span className="relative block h-12 w-16 overflow-hidden rounded-lg bg-surface-muted">
-                          {project.image_url ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img
-                              src={project.image_url}
-                              alt=""
-                              className="h-full w-full object-cover"
-                            />
-                          ) : null}
+                          <AdminThumb src={project.image_url} />
                         </span>
                       </td>
                       <td className="px-4 py-3">

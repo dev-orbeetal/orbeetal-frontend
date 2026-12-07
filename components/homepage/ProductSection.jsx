@@ -2,7 +2,7 @@
 
 import { Loader2 } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
-import DragRail from "@/components/ui/DragRail";
+import ShowcaseCarousel from "@/components/ui/ShowcaseCarousel";
 import FeatureTile from "@/components/ui/FeatureTile";
 import { useGetPublishedProductsQuery } from "@/redux/features/cms/productsApi";
 import SectionShell from "@/components/layouts/SectionShell";
@@ -50,25 +50,26 @@ export default function ProductShowcase({ surface = "bg-pale" }) {
         )}
 
         {products.length > 0 && (
-          <DragRail
+          <ShowcaseCarousel
             className="section-stack"
             items={products}
             getKey={(item) => item.id}
             label="company products"
-            size="feature"
-            autoplay
-            renderItem={(product, index) => (
-              <FeatureTile
-                image={productImage(product)}
-                title={product.title}
-                badge={`${String(index + 1).padStart(2, "0")} / Product`}
-                description={product.description}
-                features={product.features}
-                href={product.url || "/portfolio"}
-                external={Boolean(product.url)}
-                priority={index === 0}
-              />
-            )}
+            renderItem={(product, { active }) => {
+              const index = products.indexOf(product);
+              return (
+                <FeatureTile
+                  image={productImage(product)}
+                  title={product.title}
+                  badge={`${String(index + 1).padStart(2, "0")} / Product`}
+                  description={product.description}
+                  features={product.features}
+                  href={active ? product.url || "/portfolio" : undefined}
+                  external={Boolean(product.url)}
+                  priority={index === 0}
+                />
+              );
+            }}
           />
         )}
       </SectionShell>

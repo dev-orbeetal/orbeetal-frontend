@@ -151,6 +151,8 @@ const baseConfig = {
     // Keep optimised variants for a day instead of Next's 60 s default, so they are
     // not re-encoded on every visit. Upstream Cache-Control can extend this.
     minimumCacheTTL: DAY,
+    // 3840px variants are never displayed and make the first encode of a photo stall.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     remotePatterns: [
       mediaRemotePattern(),
       {

@@ -1,5 +1,4 @@
 import {
-  Briefcase,
   Building2,
   FolderKanban,
   Handshake,
@@ -18,8 +17,6 @@ import {
 export const ADMIN_NAV = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { href: "/admin/homepage", label: "Homepage", icon: Home },
-  { href: "/admin/slides", label: "Slides", icon: Images, countKey: "slides" },
-  { href: "/admin/services", label: "Services", icon: Briefcase, countKey: "services" },
   { href: "/admin/projects", label: "Projects", icon: FolderKanban, countKey: "projects" },
   { href: "/admin/products", label: "Products", icon: Package, countKey: "products" },
   { href: "/admin/team", label: "Team", icon: Users, countKey: "team_members" },
@@ -43,8 +40,8 @@ export const DASHBOARD_METRICS = ADMIN_NAV.filter((item) => item.countKey);
 
 export const DASHBOARD_FEATURED = [
   "/admin/projects",
-  "/admin/services",
-  "/admin/slides",
+  "/admin/products",
+  "/admin/team",
 ]
   .map((href) => ADMIN_NAV.find((item) => item.href === href))
   .filter(Boolean);
@@ -59,8 +56,6 @@ export const ADMIN_NAV_GROUPS = [
     items: ADMIN_NAV.filter((item) =>
       [
         "/admin/homepage",
-        "/admin/slides",
-        "/admin/services",
         "/admin/projects",
         "/admin/products",
         "/admin/team",
@@ -68,6 +63,7 @@ export const ADMIN_NAV_GROUPS = [
         "/admin/faqs",
         "/admin/clients",
         "/admin/departments",
+        "/admin/albums",
       ].includes(item.href)
     ),
   },
@@ -98,26 +94,6 @@ export function getAdminPageMeta(pathname) {
     };
   }
 
-  if (pathname === "/admin/slides/new") {
-    return {
-      title: "New slide",
-      crumbs: [
-        { label: "Admin", href: "/admin" },
-        { label: "Slides", href: "/admin/slides" },
-        { label: "New" },
-      ],
-    };
-  }
-  if (/^\/admin\/slides\/\d+/.test(pathname)) {
-    return {
-      title: "Edit slide",
-      crumbs: [
-        { label: "Admin", href: "/admin" },
-        { label: "Slides", href: "/admin/slides" },
-        { label: "Edit" },
-      ],
-    };
-  }
   if (pathname === "/admin/projects/new") {
     return {
       title: "New project",
@@ -134,26 +110,6 @@ export function getAdminPageMeta(pathname) {
       crumbs: [
         { label: "Admin", href: "/admin" },
         { label: "Projects", href: "/admin/projects" },
-        { label: "Edit" },
-      ],
-    };
-  }
-  if (pathname === "/admin/services/new") {
-    return {
-      title: "New service",
-      crumbs: [
-        { label: "Admin", href: "/admin" },
-        { label: "Services", href: "/admin/services" },
-        { label: "New" },
-      ],
-    };
-  }
-  if (/^\/admin\/services\/\d+/.test(pathname)) {
-    return {
-      title: "Edit service",
-      crumbs: [
-        { label: "Admin", href: "/admin" },
-        { label: "Services", href: "/admin/services" },
         { label: "Edit" },
       ],
     };
@@ -301,6 +257,26 @@ export function getAdminPageMeta(pathname) {
     };
   }
 
+  if (pathname === "/admin/albums/new") {
+    return {
+      title: "New album",
+      crumbs: [
+        { label: "Admin", href: "/admin" },
+        { label: "Albums", href: "/admin/albums" },
+        { label: "New" },
+      ],
+    };
+  }
+  if (/^\/admin\/albums\/\d+/.test(pathname)) {
+    return {
+      title: "Edit album",
+      crumbs: [
+        { label: "Admin", href: "/admin" },
+        { label: "Albums", href: "/admin/albums" },
+        { label: "Edit" },
+      ],
+    };
+  }
   const item = ADMIN_NAV.find(
     (entry) => entry.href !== "/admin" && isAdminNavActive(pathname, entry)
   );
