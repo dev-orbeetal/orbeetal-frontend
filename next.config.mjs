@@ -1,3 +1,4 @@
+// Redeploy trigger so production builds from Git instead of a stalled CLI upload.
 import withPWAInit from "next-pwa";
 
 const SERVER = (process.env.SERVER || "http://localhost:8888").replace(/\/+$/, "");
