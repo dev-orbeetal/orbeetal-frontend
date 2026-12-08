@@ -1,3 +1,6 @@
+import { readdirSync, statSync } from "fs";
+import { join } from "path";
+import { fileURLToPath } from "url";
 import withPWAInit from "next-pwa";
 
 const SERVER = (process.env.SERVER || "http://localhost:8888").replace(/\/+$/, "");
@@ -34,6 +37,19 @@ const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const API = escapeRegExp(serverOrigin());
 
 const DAY = 60 * 60 * 24;
+const PUBLIC_DIR = join(fileURLToPath(new URL(".", import.meta.url)), "public");
+const PUBLIC_IMAGE = /\.(?:png|jpe?g|gif|webp|avif|svg|ico)$/i;
+
+function listPublicImages(dir, prefix = "") {
+  const files = [];
+  for (const name of readdirSync(dir)) {
+    const absolute = join(dir, name);
+    const relative = `${prefix}/${name}`;
+    if (statSync(absolute).isDirectory()) files.push(...listPublicImages(absolute, relative));
+    else if (PUBLIC_IMAGE.test(name)) files.push(relative);
+  }
+  return files;
+}
 
 // ---------------------------------------------------------------------------
 // HTTP caching for files in public/. Their names are not content-hashed, so they
@@ -145,13 +161,17 @@ const baseConfig = {
   turbopack: {},
   env: {
     SERVER,
+    // Every stock file in public/, so the client can retarget a stale extension
+    // without asking the image optimizer.
+    PUBLIC_IMAGE_FILES: JSON.stringify(listPublicImages(PUBLIC_DIR)),
   },
   headers,
   images: {
-    // Keep optimised variants for a day instead of Next's 60 s default, so they are
-    // not re-encoded on every visit. Upstream Cache-Control can extend this.
+    // Vercel's optimizer returns 402 once the plan's image quota is spent.
+    // next/image then renders a broken picture in every section, including
+    // files that exist. Serve the original file instead.
+    unoptimized: true,
     minimumCacheTTL: DAY,
-    // 3840px variants are never displayed and make the first encode of a photo stall.
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     remotePatterns: [
       mediaRemotePattern(),
