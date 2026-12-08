@@ -1,5 +1,6 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { API_BASE } from "@/lib/api";
+import { resolvePublicImages } from "@/lib/publicImage";
 
 /**
  * Seconds that public CMS responses stay in memory after the last component using
@@ -75,6 +76,9 @@ async function baseQuery(args, api, extraOptions) {
     if (result.data?.csrfToken) setCsrfToken(result.data.csrfToken);
   }
 
+  if (result.data && typeof result.data === "object") {
+    result = { ...result, data: resolvePublicImages(result.data) };
+  }
   return result;
 }
 
